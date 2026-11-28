@@ -15,7 +15,7 @@ describe('PaintLoadBoundary', () => {
     const el = document.createElement('div')
     const root = createRoot(el)
     const origError = console.error
-    console.error = () => {}
+    console.error = () => undefined // silence React's expected error log
     let retried = 0
     act(() => root.render(<PaintLoadBoundary onRetry={() => { retried++ }}><Flaky /></PaintLoadBoundary>))
     console.error = origError
