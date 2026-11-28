@@ -9,11 +9,9 @@ export const PaintApp = styled(Window)<any>`
     top: 16px;
     width: calc(100vw - 32px);
     height: calc(100vh - 170px);
-    display: grid;
     overflow: hidden;
     display: ${isOpen ? 'grid' : 'none'};
   `}
-
 `
 
 export const ClockWrapper = styled.div`
@@ -21,30 +19,46 @@ export const ClockWrapper = styled.div`
   position: relative;
   width: calc(100vw - 32px);
   height: calc(100vh - 184px);
-
 `;
 
 export const CloseButton = styled(IconButton)`
   position: absolute !important;
   top: -16px;
   right: 4px;
-
 `;
 
-export const Painter = styled.div`
-    display: flex;
-    flex-direction: row-reverse;
-
-`;
-
-export const PainterWrapper = styled.div`
+export const Loading = styled.div`
+  display: grid;
+  place-items: center;
   width: 100%;
   height: 100%;
+`;
+
+export const Layout = styled.div`
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+`;
+
+export const Toolbar = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  background-color: #ffffff;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 6px;
+  overflow-y: auto;
+  flex-shrink: 0;
+`;
+
+export const Stage = styled.div`
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
   overflow: hidden;
+  background-color: #ffffff;
   canvas {
     cursor: crosshair;
   }
@@ -52,70 +66,36 @@ export const PainterWrapper = styled.div`
 
 export const SwatchWrapper = styled.div`
   display: flex;
-  flex-direction: row;
-  gap: 4px;
-  row-gap: 8px;
-  align-items: center;
-  background-color: #ffffff;
-  /* background-color: rgb(25, 118, 210); */
-  border: 3px solid rgb(25, 118, 210);
-  /* padding: 10px; */
-  border-style: outside;
-  justify-content: flex-start;
   flex-flow: wrap;
+  gap: 4px;
+  justify-content: flex-start;
   max-width: 56px;
   padding: 4px;
+  background-color: #ffffff;
+  border: 3px solid rgb(25, 118, 210);
   border-radius: 12px;
 `;
 
-export const Swatch = styled.div`
+export const Swatch = styled.div<{ $selected?: boolean }>`
   width: 19px;
   height: 19px;
   border-radius: 50%;
-  overflow: hidden;
   cursor: pointer;
-  /* border: 2px solid rgb(25, 118, 210); */
   box-shadow: 0px 3px 5px -1px rgba(0,0,0,0.2), 0px 6px 10px 0px rgba(0,0,0,0.14), 0px 1px 18px 0px rgba(0,0,0,0.12);
+  outline: ${({ $selected }) => ($selected ? '2px solid rgb(25, 118, 210)' : 'none')};
+  outline-offset: 1px;
 `;
 
-
-export const PainterControls = styled.div`
-  display: flex;
-  gap: 16px;
-  align-items: center;
-  padding: 0 10px;
-  flex-direction: column;
-  justify-content: flex-start;
-  input[type="color" i] {
-    width: 100%;
-    height: 100%;
-    border: none;
-    border-radius: 50%;
-    overflow: hidden;
-    block-size: 100%;
-    background-color: transparent;
-    cursor: pointer;
-    color: transparent;
-    div{
-      background-color: transparent !important;
-    }
-  }
-  input[type="color" i]::-webkit-color-swatch {
-    background-color: transparent !important;
-    border: none;
-  }
-
+export const SliderWrapper = styled.div`
+  height: 110px;
+  padding: 6px 0;
 `;
 
 export const ColorInput = styled.input`
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  border: none;
-  border-radius: 50%;
-  overflow: hidden;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  color : transparent;
+  opacity: 0;
+  cursor: pointer;
 `;
