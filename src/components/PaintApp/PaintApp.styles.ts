@@ -52,13 +52,20 @@ export const Toolbar = styled.div`
   flex-shrink: 0;
 `;
 
-export const Stage = styled.div`
+export const Stage = styled.div<{ $fixedPage?: boolean }>`
   position: relative;
   flex: 1;
   min-width: 0;
   min-height: 0;
   overflow: hidden;
-  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: ${({ $fixedPage }) => ($fixedPage ? '#9e9e9e' : '#ffffff')};
+  > div {
+    line-height: 0;
+    box-shadow: ${({ $fixedPage }) => ($fixedPage ? '0 4px 16px rgba(0, 0, 0, 0.3)' : 'none')};
+  }
   canvas {
     cursor: crosshair;
   }

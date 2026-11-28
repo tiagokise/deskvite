@@ -3,6 +3,7 @@ import { Canvas, PencilBrush } from 'fabric'
 import { createHistory } from './history'
 import { shortcutAction } from './shortcuts'
 import { deleteSelected } from './insert'
+import { PAGE_SIZES, PageSizeId, fitScale } from './pageSizes'
 
 export type Tool = 'select' | 'brush' | 'eraser'
 
@@ -19,6 +20,8 @@ export type PaintApi = {
   redo(): void
   clear(): void
   save(): void
+  pageSize: PageSizeId
+  setPageSize(id: PageSizeId): void
   getCanvas(): Canvas | null
   /** Records the current canvas state in the undo history. */
   commit(): void
@@ -41,20 +44,52 @@ export function useFabricCanvas(stageRef: RefObject<HTMLDivElement>, active: boo
   const canvasRef = useRef<Canvas | null>(null)
   const historyRef = useRef(createHistory(30))
   const restoringRef = useRef(false)
+  const pageSizeRef = useRef<PageSizeId>('fit')
 
   const [tool, setTool] = useState<Tool>('brush')
   const [color, setColor] = useState('#000000')
   const [brushWidth, setBrushWidth] = useState(6)
   const [canUndo, setCanUndo] = useState(false)
   const [canRedo, setCanRedo] = useState(false)
+  const [pageSize, setPageSizeState] = useState<PageSizeId>('fit')
 
   const syncHistoryFlags = useCallback(() => {
     setCanUndo(historyRef.current.canUndo())
     setCanRedo(historyRef.current.canRedo())
   }, [])
 
-  // Single place that defines the snapshot format (extended later with page size).
-  const serialize = useCallback((canvas: Canvas) => JSON.stringify({ canvas: canvas.toJSON() }), [])
+  // Single place that defines the snapshot format.
+  const serialize = useCallback(
+    (canvas: Canvas) => JSON.stringify({ pageSize: pageSizeRef.current, canvas: canvas.toJSON() }),
+    []
+  )
+
+  /**
+   * "fit": the canvas is exactly the stage size. Fixed page: the backstore has the real
+   * page size and the CSS size is scaled down to fit the stage (Fabric maps pointers).
+   */
+  const applyLayout = useCallback(() => {
+    const canvas = canvasRef.current
+    const stage = stageRef.current
+    if (!canvas || !stage) return
+    const container = { width: stage.clientWidth, height: stage.clientHeight }
+    if (container.width <= 0 || container.height <= 0) return // hidden window
+    const page = PAGE_SIZES.find((p) => p.id === pageSizeRef.current)
+    if (!page?.width || !page.height) {
+      canvas.setDimensions(container)
+    } else {
+      const scale = fitScale({ width: page.width, height: page.height }, container)
+      canvas.setDimensions({ width: page.width, height: page.height }, { backstoreOnly: true })
+      canvas.setDimensions({ width: `${page.width * scale}px`, height: `${page.height * scale}px` }, { cssOnly: true })
+    }
+    canvas.requestRenderAll()
+  }, [stageRef])
+
+  const changePageSize = useCallback((id: PageSizeId) => {
+    pageSizeRef.current = id
+    setPageSizeState(id)
+    applyLayout()
+  }, [applyLayout])
 
   const commit = useCallback(() => {
     const canvas = canvasRef.current
@@ -68,14 +103,15 @@ export function useFabricCanvas(stageRef: RefObject<HTMLDivElement>, active: boo
     if (!canvas || snapshot === null) return
     restoringRef.current = true
     try {
-      const { canvas: json } = JSON.parse(snapshot)
+      const { canvas: json, pageSize: savedSize } = JSON.parse(snapshot)
+      if (savedSize && savedSize !== pageSizeRef.current) changePageSize(savedSize)
       await canvas.loadFromJSON(json)
       canvas.requestRenderAll()
     } finally {
       restoringRef.current = false
       syncHistoryFlags()
     }
-  }, [syncHistoryFlags])
+  }, [syncHistoryFlags, changePageSize])
 
   const undo = useCallback(() => { void restore(historyRef.current.undo()) }, [restore])
   const redo = useCallback(() => { void restore(historyRef.current.redo()) }, [restore])
@@ -103,10 +139,7 @@ export function useFabricCanvas(stageRef: RefObject<HTMLDivElement>, active: boo
     canvas.on('path:created', commit)
     canvas.on('object:modified', commit)
 
-    const observer = new ResizeObserver(() => {
-      const { clientWidth, clientHeight } = stage
-      if (clientWidth > 0 && clientHeight > 0) canvas.setDimensions({ width: clientWidth, height: clientHeight })
-    })
+    const observer = new ResizeObserver(applyLayout)
     observer.observe(stage)
 
     return () => {
@@ -115,7 +148,7 @@ export function useFabricCanvas(stageRef: RefObject<HTMLDivElement>, active: boo
       void canvas.dispose()
       host.remove()
     }
-  }, [stageRef, serialize, commit, syncHistoryFlags])
+  }, [stageRef, serialize, commit, syncHistoryFlags, applyLayout])
 
   // Tool, color and width → brush settings.
   useEffect(() => {
@@ -169,7 +202,13 @@ export function useFabricCanvas(stageRef: RefObject<HTMLDivElement>, active: boo
     downloadDataUrl(canvas.toDataURL({ format: 'png', multiplier: 1 }), 'desenho.png')
   }, [])
 
+  const setPageSize = useCallback((id: PageSizeId) => {
+    if (id === pageSizeRef.current) return
+    changePageSize(id)
+    commit()
+  }, [changePageSize, commit])
+
   const getCanvas = useCallback(() => canvasRef.current, [])
 
-  return { tool, setTool, color, setColor, brushWidth, setBrushWidth, canUndo, canRedo, undo, redo, clear, save, getCanvas, commit }
+  return { tool, setTool, color, setColor, brushWidth, setBrushWidth, canUndo, canRedo, undo, redo, clear, save, pageSize, setPageSize, getCanvas, commit }
 }
