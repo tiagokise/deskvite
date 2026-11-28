@@ -11,6 +11,8 @@ export const Desktop = styled.div<any>`
     background-position: center;
     /* background-attachment: fixed; */
     position: relative;
+    /* Rnd resize handles stick out a few px; don't let them scroll the page sideways. */
+    overflow: hidden;
     width: 100vw;
     height: calc(100vh - 48px);
     

@@ -72,3 +72,13 @@ describe('shortcutAction', () => {
     expect(shortcutAction(k('z', { metaKey: true }), { isEditingText: false, targetIsInput: true })).toBeNull()
   })
 })
+
+import { isFullscreenSupported } from './fullscreen'
+
+describe('isFullscreenSupported', () => {
+  it('follows document.fullscreenEnabled', () => {
+    expect(isFullscreenSupported({ fullscreenEnabled: true } as Document)).toBe(true)
+    expect(isFullscreenSupported({ fullscreenEnabled: false } as Document)).toBe(false)
+    expect(isFullscreenSupported({} as Document)).toBe(false)
+  })
+})

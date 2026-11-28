@@ -3,29 +3,39 @@ import IconButton from '@mui/material/IconButton'
 import {Window} from '../Window/Window';
 
 export const PaintApp = styled(Window)<any>`
-  ${({isOpen}: any) => css`
-    position: absolute;
-    left: 16px;
-    top: 16px;
-    width: calc(100vw - 32px);
-    height: calc(100vh - 170px);
+  ${({isOpen, $maximized}: any) => css`
+    position: ${$maximized ? 'fixed' : 'absolute'};
+    left: ${$maximized ? '0' : '16px'};
+    top: ${$maximized ? '0' : '16px'};
+    width: ${$maximized ? '100vw' : 'calc(100vw - 32px)'};
+    height: ${$maximized ? '100vh' : 'calc(100vh - 170px)'};
+    border-radius: ${$maximized ? '0' : '12px'};
+    z-index: ${$maximized ? 1200 : 'auto'};
     overflow: hidden;
     display: ${isOpen ? 'grid' : 'none'};
+    grid-template: 100% / 100%;
   `}
 `
 
 export const ClockWrapper = styled.div`
   padding: 22px 22px 8px 8px;
   position: relative;
-  width: calc(100vw - 32px);
-  height: calc(100vh - 184px);
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
 `;
 
-export const CloseButton = styled(IconButton)`
-  position: absolute !important;
+export const WindowButtons = styled.div`
+  position: absolute;
   top: -16px;
   right: 4px;
+  display: flex;
+  gap: 2px;
+  z-index: 1;
 `;
+
+export const WindowButton = styled(IconButton)``;
 
 export const Loading = styled.div`
   display: grid;
