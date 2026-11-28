@@ -1,9 +1,16 @@
+import type { ReactNode } from 'react';
 import * as S from './Window.styles';
 
-export function Window({ isOpen, setIsOpen, children, ...props}: any) {
+type WindowProps = {
+  isOpen: boolean;
+  children?: ReactNode;
+  className?: string;
+};
+
+export function Window({ isOpen, children, ...props }: WindowProps) {
   return (
-      <S.Window isOpen={isOpen} setIOpen={setIsOpen} {...props}>
-        {children}
-      </S.Window>
-    )
-  }
+    <S.Window $isOpen={isOpen} {...props}>
+      {children}
+    </S.Window>
+  );
+}

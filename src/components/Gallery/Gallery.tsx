@@ -1,35 +1,38 @@
-'use client'
-import 'react-clock/dist/Clock.css';
-import { useCallback, useState } from 'react';
+import { useState } from 'react';
 import * as S from './Gallery.styles';
 
-export function Gallery({ clockOpen, setClockOpen}: any) {
-  const [currentPic, setCurrentPic] = useState<any>(4)
+// Fixed picsum ids so the same image is shown on every load (and can be used as wallpaper).
+const PHOTO_IDS = [10, 11, 15, 16, 17, 20, 28, 29, 37, 42, 48, 54, 57, 64];
 
-  const handleClick = useCallback((e: any) => {
-    e.preventDefault()
-    if(e.target){
-      setCurrentPic(e.target.id)
-    }
-  }, [setCurrentPic])
-  console.log('currentPic', currentPic)
+export const galleryImages = PHOTO_IDS.map((id) => ({
+  id: String(id),
+  thumb: `https://picsum.photos/id/${id}/600/400`,
+  full: `https://picsum.photos/id/${id}/1920/1080`,
+}));
+
+type GalleryProps = {
+  /** Called with the full-size image URL when a picture is clicked. */
+  onSelect?: (src: string) => void;
+};
+
+export function Gallery({ onSelect }: GalleryProps) {
+  const [currentPic, setCurrentPic] = useState<string>(galleryImages[3].id);
+
   return (
-      <S.Gallery isOpen={clockOpen} setIOpen={setClockOpen} currentPic={currentPic}>
-        <img src="https://picsum.photos/300/200" alt="random" id="1" onClick={handleClick} />
-        <img src="https://placekitten.com/600/300" alt="random" id="2" onClick={handleClick} />
-        <img src="https://picsum.photos/600/400" alt="random" id="3" onClick={handleClick} />
-        <img src="https://placekitten.com/1000/800" alt="random" id="4" onClick={handleClick} />
-        <img src="https://picsum.photos/800/600" alt="random" id="5" onClick={handleClick} />
-        <img src="https://placekitten.com/1000/800" alt="random" id="6" onClick={handleClick} />
-        <img src="https://picsum.photos/1000/600" alt="random" id="7" onClick={handleClick} />
-        <img src="https://picsum.photos/300/200" alt="random" id="8" onClick={handleClick} />
-        <img src="https://placekitten.com/600/300" alt="random" id="9" onClick={handleClick} />
-        <img src="https://picsum.photos/600/400" alt="random" id="10" onClick={handleClick} />
-        <img src="https://placekitten.com/1000/800" alt="random" id="11" onClick={handleClick} />
-        <img src="https://picsum.photos/800/600" alt="random" id="12" onClick={handleClick} />
-        <img src="https://placekitten.com/1000/800" alt="random" id="13" onClick={handleClick} />
-        <img src="https://picsum.photos/1000/600" alt="random" id="14" onClick={handleClick} />
-        {/* <img src="https://picsum.photos/300/200" alt="random" id="8" onClick={handleClick} /> */}
-      </S.Gallery>
-    )
-  }
+    <S.Gallery $currentPic={currentPic}>
+      {galleryImages.map((image) => (
+        <img
+          key={image.id}
+          id={image.id}
+          src={image.thumb}
+          alt={`Foto ${image.id}`}
+          loading="lazy"
+          onClick={() => {
+            setCurrentPic(image.id);
+            onSelect?.(image.full);
+          }}
+        />
+      ))}
+    </S.Gallery>
+  );
+}

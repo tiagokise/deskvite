@@ -1,8 +1,8 @@
 import styled, {css} from 'styled-components';
 import IconButton from '@mui/material/IconButton';
 
-export const Window = styled.div`
-    ${({isOpen}: any) => css`
+export const Window = styled.div<{ $isOpen: boolean }>`
+    ${({ $isOpen }) => css`
         width: auto;
         height: auto;
         background-color: #ccc;
@@ -17,7 +17,7 @@ export const Window = styled.div`
         left: 50%; */
         /* transform: translate(-50%, -50%); */
         padding: 16px;
-        display: ${isOpen ? 'flex' : 'none'};
+        display: ${$isOpen ? 'flex' : 'none'};
         flex-direction: column;
         gap: 12px;
         align-items: center;

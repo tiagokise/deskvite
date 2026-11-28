@@ -1,11 +1,11 @@
 import styled, { css } from 'styled-components'
 
-export const Gallery = styled.div<any>`
+export const Gallery = styled.div<{ $currentPic: string }>`
   display: grid;
   flex-wrap: wrap;
   grid-auto-flow: row dense;
   grid-template-columns: repeat(4, 1fr);
-  ${({currentPic}) => css`
+  ${({ $currentPic }) => css`
   >img{
     width: 100%;
     height: 100%;
@@ -13,7 +13,7 @@ export const Gallery = styled.div<any>`
     max-height: calc(100vh / 4);
     object-fit: cover;
   }
-  >img[id="${currentPic}"]{
+  >img[id="${$currentPic}"]{
       grid-column-start: 2;
       grid-column-end: 4;
       grid-row-start: 2;

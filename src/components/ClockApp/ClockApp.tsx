@@ -1,58 +1,51 @@
-'use client'
 import Clock from 'react-clock';
 import 'react-clock/dist/Clock.css';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import * as S from './ClockApp.styles';
 import HighlightOffTwoToneIcon from '@mui/icons-material/HighlightOffTwoTone';
 import { Rnd } from 'react-rnd';
 
-export function ClockApp({ clockOpen, setClockOpen}: any) {
-  const windowWidth =  useMemo(() => window && window.innerWidth, [window.innerWidth])
-  const [clockX, setClockX] = useState<any>((windowWidth / 2) - (204 / 2))
-  const [clockY, setClockY] = useState<any>(20)
-  const [clockProps, setClockProps] = useState<any>({x: setClockX, y: clockY, width: '204px', height: '204px'})
+const CLOCK_SIZE = 204;
+
+const centeredPosition = () => ({ x: window.innerWidth / 2 - CLOCK_SIZE / 2, y: 20 });
+
+type ClockAppProps = {
+  clockOpen: boolean;
+  setClockOpen: (open: boolean) => void;
+};
+
+export function ClockApp({ clockOpen, setClockOpen }: ClockAppProps) {
+  const [position, setPosition] = useState(centeredPosition);
   const [value, setValue] = useState(new Date());
-  
+
   useEffect(() => {
+    if (!clockOpen) return;
     const interval = setInterval(() => setValue(new Date()), 1000);
+    return () => clearInterval(interval);
+  }, [clockOpen]);
 
-    return () => {
-      clearInterval(interval);
-    };
-  }, []);
-  
+  // Re-center every time the clock is opened.
   useEffect(() => {
-    if (clockOpen) {
-      setClockX((windowWidth / 2) - (204 / 2))
-      setClockY((20))
-    }
-  }, [clockOpen, windowWidth])
-
+    if (clockOpen) setPosition(centeredPosition());
+  }, [clockOpen]);
 
   return (
-    <Rnd 
-      size={{ width: '204px',  height: '204px' }}
-      position={{ x: clockX, y: clockY }}
-      onDragStop={(e, d) => {
-        e.preventDefault()
-        e.stopPropagation()
-        setClockX(d.x)
-        setClockY(d.y)
-        setClockProps({x: d.x, y: d.y})
-      } }
+    <Rnd
+      size={{ width: CLOCK_SIZE, height: CLOCK_SIZE }}
+      position={position}
+      onDragStop={(_e, d) => setPosition({ x: d.x, y: d.y })}
       enableResizing={false}
       bounds="parent"
-      style={{zIndex: 99}}
-      {...clockProps}
+      style={{ zIndex: 99, pointerEvents: clockOpen ? 'auto' : 'none' }}
     >
-      <S.ClockApp isOpen={clockOpen} setIOpen={setClockOpen}>
+      <S.ClockApp isOpen={clockOpen}>
         <S.ClockWrapper>
-          <S.CloseButton aria-label="close" onClick={() => setClockOpen(!clockOpen)} >
+          <S.CloseButton aria-label="close" onClick={() => setClockOpen(false)}>
             <HighlightOffTwoToneIcon />
           </S.CloseButton>
           <Clock value={value} />
         </S.ClockWrapper>
       </S.ClockApp>
     </Rnd>
-    )
-  }
+  );
+}
