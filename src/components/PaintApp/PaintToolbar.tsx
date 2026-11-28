@@ -63,7 +63,17 @@ export function PaintToolbar({ api, swatchColors, extra }: PaintToolbarProps) {
         <S.SliderWrapper>
           <Slider
             orientation="vertical"
-            sx={{ height: 100 }}
+            sx={{
+              height: 100,
+              // Thumb diameter mirrors the brush width (min 8px so it stays grabbable).
+              '& .MuiSlider-thumb': {
+                width: Math.max(8, api.brushWidth),
+                height: Math.max(8, api.brushWidth),
+                transition: 'width 0.1s, height 0.1s, box-shadow 0.15s',
+                // Thin halo so it doesn't hide the size preview.
+                '&:hover, &.Mui-focusVisible, &.Mui-active': { boxShadow: '0 0 0 4px rgba(25, 118, 210, 0.2)' },
+              },
+            }}
             min={1}
             max={40}
             value={api.brushWidth}

@@ -87,8 +87,9 @@ export const Swatch = styled.div<{ $selected?: boolean }>`
 `;
 
 export const SliderWrapper = styled.div`
-  height: 110px;
-  padding: 6px 0;
+  height: 130px;
+  padding: 16px 0;
+  flex-shrink: 0;
 `;
 
 export const ColorInput = styled.input`
@@ -98,4 +99,24 @@ export const ColorInput = styled.input`
   height: 100%;
   opacity: 0;
   cursor: pointer;
+`;
+
+export const EmojiGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(4, 44px);
+  gap: 4px;
+  padding: 4px 8px;
+`;
+
+export const EmojiButton = styled.button`
+  font-size: 28px;
+  line-height: 1;
+  padding: 6px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  &:hover, &:focus-visible {
+    background: rgba(25, 118, 210, 0.12);
+  }
 `;

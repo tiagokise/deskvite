@@ -2,6 +2,7 @@ import { RefObject, useCallback, useEffect, useRef, useState } from 'react'
 import { Canvas, PencilBrush } from 'fabric'
 import { createHistory } from './history'
 import { shortcutAction } from './shortcuts'
+import { deleteSelected } from './insert'
 
 export type Tool = 'select' | 'brush' | 'eraser'
 
@@ -142,10 +143,14 @@ export function useFabricCanvas(stageRef: RefObject<HTMLDivElement>, active: boo
       })
       if (action === 'undo') { e.preventDefault(); undo() }
       if (action === 'redo') { e.preventDefault(); redo() }
+      if (action === 'delete') {
+        const canvas = canvasRef.current
+        if (canvas && deleteSelected(canvas)) { e.preventDefault(); commit() }
+      }
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [active, undo, redo])
+  }, [active, undo, redo, commit])
 
   const clear = useCallback(() => {
     const canvas = canvasRef.current
