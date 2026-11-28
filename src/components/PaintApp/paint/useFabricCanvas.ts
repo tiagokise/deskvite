@@ -104,7 +104,7 @@ export function useFabricCanvas(stageRef: RefObject<HTMLDivElement>, active: boo
     if (!canvas || restoreQueue.pending() > 0) return
     historyRef.current.push(serialize(canvas))
     syncHistoryFlags()
-  }, [serialize, syncHistoryFlags])
+  }, [restoreQueue, serialize, syncHistoryFlags])
 
   // Restores run one at a time in request order, so a slow image decode can't land after a newer undo.
   const restore = useCallback((snapshot: string | null) => {
