@@ -1,67 +1,89 @@
-'use client'
-  
-import { useEffect, useState } from 'react'
-import { Toolbar, IconButton, Typography, Tooltip } from '@mui/material'
+import { useEffect, useRef, useState } from 'react'
+import { IconButton } from '@mui/material'
 import MenuIcon from '@mui/icons-material/Menu'
+import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline'
 import Menu from '@mui/material/Menu'
 import MenuItem from '@mui/material/MenuItem'
+import { perfil } from '../../data/perfil'
+import { ContactMenu } from '../Contact/ContactMenu'
+import type { AppId } from '../../containers/Home/apps'
 import * as S from './MenuBar.styles'
 
+type MenuBarProps = {
+  openApp: (id: AppId) => void
+  clockOpen: boolean
+  setClockOpen: (open: boolean) => void
+}
 
-export function MenuBar({clockOpen, setClockOpen}: any) {
-  const [anchorEl, setAnchorEl] = useState(null);
-  const [value, setValue] = useState(new Date());
-  const [open, setOpen] = useState(false);
-  const handleClick = (event: any) => {
-    setAnchorEl(event.currentTarget);
-    setOpen(!open);
-  };
-  const handleClose = () => {
-    setAnchorEl(null);
-    setOpen(false);
-  };
+const LINKS: { id: AppId; label: string }[] = [
+  { id: 'sobre', label: 'Sobre mim' },
+  { id: 'projetos', label: 'Projetos' },
+  { id: 'jogos', label: 'Jogos' },
+]
 
-  const handleClock = () => {
-    setClockOpen(!clockOpen)
-  }
+/** "qua 3 dez · 15:42" */
+export function formatClock(d: Date): string {
+  const weekday = d.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '')
+  const month = d.toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '')
+  const time = d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
+  return `${weekday} ${d.getDate()} ${month} · ${time}`
+}
+
+export function MenuBar({ openApp, clockOpen, setClockOpen }: MenuBarProps) {
+  const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null)
+  const [contactAnchor, setContactAnchor] = useState<HTMLElement | null>(null)
+  const contactButton = useRef<HTMLButtonElement>(null)
+  const [now, setNow] = useState(new Date())
+
   useEffect(() => {
-    const interval = setInterval(() => setValue(new Date()), 1000);
+    const interval = setInterval(() => setNow(new Date()), 15_000)
+    return () => clearInterval(interval)
+  }, [])
 
-    return () => {
-      clearInterval(interval);
-    };
-  }, []);
-  const stringfyValue = value.toTimeString().split(' ')[0]
-  // console.log(stringfyValue)
+  const closeMenu = () => setMenuAnchor(null)
+  const go = (id: AppId) => () => {
+    closeMenu()
+    openApp(id)
+  }
+
   return (
-    <S.MenuBar position="static">
-      <Toolbar variant="dense">
-        <IconButton edge="start" color="inherit" aria-label="menu" sx={{ mr: 2 }} onClick={handleClick}>
-          <MenuIcon />
-          <Menu
-            id="basic-menu"
-            anchorEl={anchorEl}
-            open={open}
-            onClose={handleClose}
-            MenuListProps={{
-              'aria-labelledby': 'basic-button',
-            }}
-          >
-            <MenuItem onClick={handleClose}>Profile</MenuItem>
-            <MenuItem onClick={handleClose}>My account</MenuItem>
-            <MenuItem onClick={handleClose}>Logout</MenuItem>
-          </Menu>
-        </IconButton>
-        <Typography variant="h6" color="inherit" component="div">
-          TK System
-        </Typography>
-        {stringfyValue && 
-          <Tooltip title="Clique para abrir o relógio">
-            <S.Date variant="text" onClick={handleClock} >{stringfyValue}</S.Date>
-          </Tooltip>
-        }
-      </Toolbar>
+    <S.MenuBar>
+      <IconButton edge="start" aria-label="Menu" onClick={(e) => setMenuAnchor(e.currentTarget)} sx={{ color: 'inherit' }}>
+        <MenuIcon />
+      </IconButton>
+      <Menu anchorEl={menuAnchor} open={!!menuAnchor} onClose={closeMenu}>
+        {LINKS.map((l) => (
+          <MenuItem key={l.id} onClick={go(l.id)}>{l.label}</MenuItem>
+        ))}
+        <MenuItem onClick={go('texto')}>Texto</MenuItem>
+        <MenuItem component="a" href={perfil.curriculo} download onClick={closeMenu}>Baixar currículo</MenuItem>
+        <MenuItem
+          onClick={() => {
+            closeMenu()
+            setContactAnchor(contactButton.current)
+          }}
+        >
+          Fale comigo
+        </MenuItem>
+      </Menu>
+      <S.Logo>
+        TK<S.LogoDot aria-hidden="true">●</S.LogoDot>system
+      </S.Logo>
+      <S.Links>
+        {LINKS.map((l) => (
+          <S.Link key={l.id} type="button" onClick={() => openApp(l.id)}>
+            {l.label}
+          </S.Link>
+        ))}
+      </S.Links>
+      <S.Clock type="button" title="Abrir o relógio" onClick={() => setClockOpen(!clockOpen)}>
+        {formatClock(now)}
+      </S.Clock>
+      <S.ContactButton ref={contactButton} type="button" aria-label="Fale comigo" onClick={() => setContactAnchor(contactButton.current)}>
+        <ChatBubbleOutlineIcon sx={{ fontSize: 16 }} />
+        <span className="label">Fale comigo</span>
+      </S.ContactButton>
+      <ContactMenu contatos={perfil.contatos} anchorEl={contactAnchor} onClose={() => setContactAnchor(null)} />
     </S.MenuBar>
-
   )
 }

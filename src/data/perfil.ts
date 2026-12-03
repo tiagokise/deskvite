@@ -1,0 +1,162 @@
+/**
+ * Conteúdo do portfólio — edite aqui.
+ *
+ * - Troque os textos e marque `exemplo: false` em cada item quando ele for real.
+ *   Enquanto houver algo com `exemplo: true`, o site publicado mostra uma faixa de
+ *   aviso no topo e o `vite build` lista no terminal o que falta.
+ * - Arquivos ficam em `public/` e são referenciados a partir da raiz ("/foto.jpg").
+ *   Imagens de projeto: `public/projetos/`, até ~200 KB, 1200×750 (16:10), WebP ou JPG.
+ * - WhatsApp (opcional): só dígitos com DDI e DDD, ex. "5511999999999".
+ *   Sem WhatsApp, o botão não aparece.
+ *
+ * Este arquivo também é lido pelo `vite.config.ts` (meta tags): não importe nada do navegador aqui.
+ */
+
+export type Contatos = { email: string; linkedin: string; github: string; whatsapp?: string }
+
+export type Perfil = {
+  nome: string
+  cargo: string
+  resumo: string
+  disponibilidade?: string
+  foto: string
+  tecnologias: string[]
+  localizacao?: string
+  curriculo: string
+  contatos: Contatos
+  exemplo: boolean
+}
+
+export type Projeto = {
+  id: string
+  titulo: string
+  resumo: string
+  problema: string
+  destaques: string[]
+  tecnologias: string[]
+  imagem: string
+  links: { online?: string; codigo?: string }
+  exemplo: boolean
+}
+
+export type Site = { url: string; titulo: string; descricao: string; exemplo: boolean }
+
+export const perfil: Perfil = {
+  nome: 'Tiago Kiseliauskas',
+  cargo: 'Tech Lead · Desenvolvedor Full Stack',
+  resumo:
+    'Uno duas carreiras: 15 anos como designer gráfico e, desde 2020, desenvolvimento full stack na Eureka Digital, hoje como Tech Lead. Transformo layouts em produtos que funcionam de verdade, com interfaces cuidadas no front e APIs sólidas no back. Também trabalho com experiências em realidade virtual e aumentada (A-Frame).',
+  disponibilidade: 'Aberto a presencial, híbrido ou remoto',
+  localizacao: 'São Paulo',
+  tecnologias: ['React', 'Next.js', 'Node.js', 'TypeScript', 'A-Frame', 'VR/AR'],
+  foto: '/foto.jpg',
+  curriculo: '/curriculo.pdf',
+  contatos: {
+    email: 'tiago.kise@hotmail.com',
+    linkedin: 'https://www.linkedin.com/in/tiago-k-883271147/',
+    github: 'https://github.com/tiagokise',
+  },
+  exemplo: false,
+}
+
+// A ordem do array é a ordem de exibição.
+// Textos escritos a partir do que cada site mostra.
+export const projetos: Projeto[] = [
+  {
+    id: 'thialabs',
+    titulo: 'Thia Labs',
+    resumo: 'Loja de personalizados sob encomenda — impressão 3D, gesso e papelaria — com pedidos pelo WhatsApp.',
+    problema:
+      'Quem procura lembrancinhas, topos de bolo e brindes com nome ou tema precisa ver o catálogo e pedir orçamento sem fricção. O site organiza os produtos por ocasião e leva o cliente direto para a conversa no WhatsApp.',
+    destaques: [
+      'Navegação por ocasião: festas, presentes, eventos e brindes corporativos',
+      'Vitrine de mais pedidos com preços',
+      'Orçamento em um clique pelo WhatsApp',
+    ],
+    tecnologias: ['Next.js', 'Supabase'],
+    imagem: '/projetos/thialabs.jpg',
+    links: { online: 'https://thialabs.com.br' },
+    exemplo: false,
+  },
+  {
+    id: 'arcademania',
+    titulo: 'ArcadeMania',
+    resumo: 'Coleção de jogos clássicos reinventados para o navegador, sem anúncios.',
+    problema: 'Jogos casuais na web costumam vir cheios de anúncios e interrupções. O ArcadeMania reúne clássicos num só lugar, para jogar direto no navegador.',
+    destaques: [
+      '8 jogos: Caça-Palavras, Sudoku, Puzzle, Corrida, Campo Minado, Pac-Man, Memória e Tetris',
+      'Rankings por nível: fácil, médio e difícil',
+      'Visual neon unificado entre os jogos',
+    ],
+    tecnologias: ['Next.js'],
+    imagem: '/projetos/arcademania.jpg',
+    links: { online: 'https://games-psi-fawn.vercel.app' },
+    exemplo: false,
+  },
+  {
+    id: 'vetorizador',
+    titulo: 'Vetorizador',
+    resumo: 'Converte imagens PNG ou JPG em SVG direto no navegador — a imagem não sai do computador.',
+    problema: 'Transformar uma imagem em vetor normalmente exige software pago ou enviar o arquivo para um servidor. O Vetorizador faz a conversão localmente, com privacidade.',
+    destaques: [
+      'Estilos: suave, reto, pixel, contorno, adesivo, retícula e rabiscado',
+      'Controle de cores automático ou fixo',
+      'Remoção de fundo, comparação antes/depois e download do SVG',
+    ],
+    tecnologias: [],
+    imagem: '/projetos/vetorizador.jpg',
+    links: { online: 'https://vetorizador.vercel.app' },
+    exemplo: false,
+  },
+  {
+    id: 'pixday',
+    titulo: 'PixDay — Controle de Mesada',
+    resumo: 'Controle de mesada com calendário, tarefas valendo dinheiro e saldo do mês.',
+    problema: 'Combinar mesada por tarefas é difícil de acompanhar no dia a dia. O PixDay registra tarefas, pagamentos e saldo num calendário simples.',
+    destaques: [
+      'Calendário mensal com visão de dia, semana e mês',
+      'Tarefas com valor em reais',
+      'Resumo de ganhos do mês, do ano, já pago e saldo restante',
+    ],
+    tecnologias: [],
+    imagem: '/projetos/pixday.jpg',
+    links: { online: 'https://pixday.vercel.app' },
+    exemplo: false,
+  },
+  {
+    id: 'calculadora',
+    titulo: 'Calculadora de Preços',
+    resumo: 'Descubra qual produto é realmente mais barato comparando o preço por unidade.',
+    problema: 'No mercado, embalagens de tamanhos diferentes escondem qual opção compensa. A calculadora converte tudo para a mesma unidade e mostra a mais barata.',
+    destaques: [
+      'Papel higiênico por metro',
+      'Bebidas e limpeza por litro, granel por kg',
+      'Itens avulsos por unidade',
+    ],
+    tecnologias: [],
+    imagem: '/projetos/calculadora.jpg',
+    links: { online: 'https://app-calculator-self.vercel.app' },
+    exemplo: false,
+  },
+  {
+    id: 'diario',
+    titulo: 'Diário',
+    resumo: 'Diário pessoal com calendário e páginas no estilo caderno.',
+    problema: 'Escrever um diário digital pode ser frio. Este app traz o visual de um caderno, com calendário para navegar entre os dias.',
+    destaques: ['Calendário para escolher o dia', 'Página com visual de caderno pautado', 'Criação de entradas por data'],
+    tecnologias: ['Next.js'],
+    imagem: '/projetos/diario.jpg',
+    links: { online: 'https://diary-gamma-three.vercel.app' },
+    exemplo: false,
+  },
+]
+
+export const site: Site = {
+  url: 'https://deskvite-gold.vercel.app',
+  titulo: 'Tiago Kiseliauskas — Tech Lead · Full Stack',
+  descricao: 'Uno duas carreiras: 15 anos como designer gráfico e, desde 2020, desenvolvimento full stack na Eureka Digital, hoje como Tech Lead.',
+  exemplo: false,
+}
+
+/** Jogos app: the ArcadeMania site, opened inside a window. */
+export const jogos = { titulo: 'ArcadeMania', url: 'https://games-psi-fawn.vercel.app' }

@@ -1,21 +1,17 @@
 import styled, {css} from 'styled-components';
 import IconButton from '@mui/material/IconButton';
+import { colors, hardShadow } from '../../styles/theme';
 
+/** Legacy window frame (Relógio, Pintura, Fundos) in the "mesa de estúdio" style. */
 export const Window = styled.div<{ $isOpen: boolean }>`
     ${({ $isOpen }) => css`
         width: auto;
         height: auto;
-        background-color: #ccc;
-        /* min-width: 200px;
-        min-height: 200px; */
-        /* max-width: 90vw;
-        max-height: 90vh; */
-        border-radius: 12px;
-        border: 3px solid #00000020;
-        /* position: absolute; */
-        /* top: 50%;
-        left: 50%; */
-        /* transform: translate(-50%, -50%); */
+        background-color: ${colors.white};
+        color: ${colors.ink};
+        border-radius: 8px;
+        border: 2px solid ${colors.ink};
+        box-shadow: ${hardShadow(6)};
         padding: 16px;
         display: ${$isOpen ? 'flex' : 'none'};
         flex-direction: column;

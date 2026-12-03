@@ -3,18 +3,25 @@ import {AppMenu} from "../../components/AppMenu/AppMenu"
 import {ClockApp} from "../../components/ClockApp/ClockApp"
 import {MenuBar} from "../../components/MenuBar/MenuBar"
 import {PaintApp} from "../../components/PaintApp/PaintApp";
-import * as S from '../../styles/Home.styles'
-import bg from '../../assets/8038877_25101.jpg';
-
-import SiteTk from "../../components/SiteTk/SiteTk"
 import GalleryApp from "../../components/GalleryApp/GalleryApp";
+import { SobreApp } from "../../components/SobreApp/SobreApp";
+import { ProjetosApp } from "../../components/ProjetosApp/ProjetosApp";
+import { TextoApp } from "../../components/TextoApp/TextoApp";
+import { JogosApp } from "../../components/JogosApp/JogosApp";
+import { DesktopIcons } from "../../components/DesktopIcons/DesktopIcons";
+import { PostIt } from "../../components/PostIt/PostIt";
+import { ExemploBanner } from "../../components/ExemploBanner/ExemploBanner";
+import { perfil, projetos, site } from "../../data/perfil";
+import { listExemplos } from "../../data/exemplo";
+import * as S from '../../styles/Home.styles'
+import type { AppId } from "./apps";
 
-type AppId = 'clock' | 'paint' | 'gallery' | 'site'
+const showExemploBanner = import.meta.env.PROD && listExemplos(perfil, projetos, site).length > 0
 
 export default function Home() {
-  // Only one app is open at a time.
-  const [openApp, setOpenApp] = useState<AppId | null>(null)
-  const [background, setBackground] = useState<string>(bg)
+  // Only one app is open at a time; "Sobre mim" greets every visitor.
+  const [openApp, setOpenApp] = useState<AppId | null>('sobre')
+  const [background, setBackground] = useState<string | null>(null)
 
   // Builds a boolean setter for one app, so components keep the `setXOpen(bool)` API.
   const setterFor = useCallback(
@@ -22,31 +29,28 @@ export default function Home() {
       setOpenApp((current) => (open ? id : current === id ? null : current)),
     []
   )
-
-  const clockOpen = openApp === 'clock'
-  const paintOpen = openApp === 'paint'
-  const bgPreferencesOpen = openApp === 'gallery'
-  const siteOpen = openApp === 'site'
-  const setClockOpen = setterFor('clock')
-  const setPaintOpen = setterFor('paint')
-  const setBgPreferencesOpen = setterFor('gallery')
-  const setSiteOpen = setterFor('site')
+  const toggle = useCallback(
+    (id: AppId) => setOpenApp((current) => (current === id ? null : id)),
+    []
+  )
+  const open = useCallback((id: AppId) => setOpenApp(id), [])
 
   return (
     <S.Home>
-      <MenuBar clockOpen={clockOpen} setClockOpen={setClockOpen}/>
-      <S.Desktop background={background}>
-        <GalleryApp bgPreferencesOpen={bgPreferencesOpen} setBgPreferencesOpen={setBgPreferencesOpen} setBackground={setBackground}/>
-        <SiteTk siteOpen={siteOpen} setSiteOpen={setSiteOpen} />
-        <ClockApp clockOpen={clockOpen} setClockOpen={setClockOpen}/>
-        <PaintApp paintOpen={paintOpen} setPaintOpen={setPaintOpen}/>
+      <ExemploBanner show={showExemploBanner} />
+      <MenuBar openApp={open} clockOpen={openApp === 'clock'} setClockOpen={setterFor('clock')}/>
+      <S.Desktop $background={background}>
+        <DesktopIcons openApp={open} />
+        <PostIt texto={perfil.disponibilidade} />
+        <SobreApp isOpen={openApp === 'sobre'} onClose={() => setterFor('sobre')(false)} onVerProjetos={() => open('projetos')} />
+        <ProjetosApp isOpen={openApp === 'projetos'} onClose={() => setterFor('projetos')(false)} />
+        <JogosApp isOpen={openApp === 'jogos'} onClose={() => setterFor('jogos')(false)} />
+        <TextoApp isOpen={openApp === 'texto'} onClose={() => setterFor('texto')(false)} />
+        <GalleryApp bgPreferencesOpen={openApp === 'gallery'} setBgPreferencesOpen={setterFor('gallery')} setBackground={setBackground}/>
+        <ClockApp clockOpen={openApp === 'clock'} setClockOpen={setterFor('clock')}/>
+        <PaintApp paintOpen={openApp === 'paint'} setPaintOpen={setterFor('paint')}/>
       </S.Desktop>
-      <AppMenu
-        clockOpen={clockOpen} setClockOpen={setClockOpen}
-        paintOpen={paintOpen} setPaintOpen={setPaintOpen}
-        bgPreferencesOpen={bgPreferencesOpen} setBgPreferencesOpen={setBgPreferencesOpen}
-        siteOpen={siteOpen} setSiteOpen={setSiteOpen}
-      />
+      <AppMenu openApp={openApp} toggle={toggle} />
     </S.Home>
   )
 }

@@ -1,6 +1,7 @@
 import styled, {css} from 'styled-components'
 import IconButton from '@mui/material/IconButton'
 import {Window} from '../Window/Window';
+import { DOCK_HEIGHT, DOCK_HEIGHT_MOBILE } from '../../styles/theme';
 
 export const PaintApp = styled(Window)<any>`
   ${({isOpen, $maximized}: any) => css`
@@ -8,12 +9,22 @@ export const PaintApp = styled(Window)<any>`
     left: ${$maximized ? '0' : '16px'};
     top: ${$maximized ? '0' : '16px'};
     width: ${$maximized ? '100vw' : 'calc(100vw - 32px)'};
-    height: ${$maximized ? '100vh' : 'calc(100vh - 170px)'};
-    border-radius: ${$maximized ? '0' : '12px'};
-    z-index: ${$maximized ? 1200 : 'auto'};
+    height: ${$maximized ? '100vh' : `calc(100% - 16px - ${DOCK_HEIGHT}px)`};
+    border-radius: ${$maximized ? '0' : '8px'};
+    z-index: ${$maximized ? 1200 : 50};
     overflow: hidden;
     display: ${isOpen ? 'grid' : 'none'};
     grid-template: 100% / 100%;
+
+    /* Phones: fill the desktop area above the dock (fullscreen mode keeps its own rules). */
+    @media (max-width: 767px) {
+      ${$maximized ? '' : css`
+        inset: 0 0 ${DOCK_HEIGHT_MOBILE}px 0;
+        width: auto;
+        height: auto;
+        border-radius: 0;
+      `}
+    }
   `}
 `
 
