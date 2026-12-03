@@ -55,6 +55,7 @@ export const perfil: Perfil = {
     telefone: '5511986166687',
     linkedin: 'https://www.linkedin.com/in/tiago-k-883271147/',
     github: 'https://github.com/tiagokise',
+    whatsapp: '5511986166687',
   },
   exemplo: false,
 }
