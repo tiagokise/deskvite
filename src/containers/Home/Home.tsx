@@ -6,6 +6,9 @@ import {PaintApp} from "../../components/PaintApp/PaintApp";
 import GalleryApp from "../../components/GalleryApp/GalleryApp";
 import { SobreApp } from "../../components/SobreApp/SobreApp";
 import { ProjetosApp } from "../../components/ProjetosApp/ProjetosApp";
+import { JogosApp } from "../../components/JogosApp/JogosApp";
+import { DesktopIcons } from "../../components/DesktopIcons/DesktopIcons";
+import { PostIt } from "../../components/PostIt/PostIt";
 import { ExemploBanner } from "../../components/ExemploBanner/ExemploBanner";
 import { perfil, projetos, site } from "../../data/perfil";
 import { listExemplos } from "../../data/exemplo";
@@ -36,8 +39,11 @@ export default function Home() {
       <ExemploBanner show={showExemploBanner} />
       <MenuBar openApp={open} clockOpen={openApp === 'clock'} setClockOpen={setterFor('clock')}/>
       <S.Desktop $background={background}>
+        <DesktopIcons openApp={open} />
+        <PostIt texto={perfil.disponibilidade} />
         <SobreApp isOpen={openApp === 'sobre'} onClose={() => setterFor('sobre')(false)} onVerProjetos={() => open('projetos')} />
         <ProjetosApp isOpen={openApp === 'projetos'} onClose={() => setterFor('projetos')(false)} />
+        <JogosApp isOpen={openApp === 'jogos'} onClose={() => setterFor('jogos')(false)} />
         <GalleryApp bgPreferencesOpen={openApp === 'gallery'} setBgPreferencesOpen={setterFor('gallery')} setBackground={setBackground}/>
         <ClockApp clockOpen={openApp === 'clock'} setClockOpen={setterFor('clock')}/>
         <PaintApp paintOpen={openApp === 'paint'} setPaintOpen={setterFor('paint')}/>

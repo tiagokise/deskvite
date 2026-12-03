@@ -48,6 +48,28 @@ describe('Home', () => {
     expect(dialogTitle()).toBe('Projetos')
   })
 
+  it('dock tem rótulo visível Jogos e abre a janela Jogos', () => {
+    mount()
+    const dock = el.querySelector('nav[aria-label="Dock"]') as HTMLElement
+    const jogos = Array.from(dock.querySelectorAll('button')).find((b) => b.textContent?.includes('Jogos')) as HTMLElement
+    act(() => jogos.click())
+    expect(dialogTitle()).toBe('Jogos')
+    expect(el.querySelector('iframe')).not.toBeNull()
+  })
+
+  it('ícone Projetos da mesa abre Projetos', () => {
+    mount()
+    const mesa = el.querySelector('[aria-label="Ícones da mesa"]') as HTMLElement
+    const projetos = Array.from(mesa.querySelectorAll('button')).find((b) => b.textContent?.includes('Projetos')) as HTMLElement
+    act(() => projetos.click())
+    expect(dialogTitle()).toBe('Projetos')
+  })
+
+  it('post-it mostra a disponibilidade', () => {
+    mount()
+    expect(el.querySelector('[data-testid="post-it"]')?.textContent).toContain('presencial, híbrido ou remoto')
+  })
+
   it('Ver projetos dentro de Sobre mim troca para Projetos', () => {
     mount()
     const ver = Array.from(el.querySelectorAll('button')).find((b) => b.textContent?.includes('Ver projetos')) as HTMLElement
