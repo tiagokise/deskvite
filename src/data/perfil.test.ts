@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
-import { perfil, projetos, site } from './perfil'
+import { perfil, projetos, site, jogos } from './perfil'
 import type { Perfil, Projeto, Site } from './perfil'
 import { listExemplos } from './exemplo'
 
@@ -22,6 +22,7 @@ describe('dados do perfil', () => {
       perfil.contatos.linkedin,
       perfil.contatos.github,
       site.url,
+      jogos.url,
       ...projetos.flatMap((p) => [p.links.online, p.links.codigo]).filter((l): l is string => !!l),
     ]
     for (const l of links) expect(l).toMatch(/^https:\/\//)

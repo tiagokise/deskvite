@@ -168,3 +168,6 @@ export const site: Site = {
   descricao: 'Uno duas carreiras: 15 anos como designer gráfico e, desde 2020, desenvolvimento full stack na Eureka Digital, hoje como Tech Lead.',
   exemplo: false,
 }
+
+/** Jogos app: the ArcadeMania site, opened inside a window. */
+export const jogos = { titulo: 'ArcadeMania', url: 'https://games-psi-fawn.vercel.app' }
