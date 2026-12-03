@@ -149,17 +149,6 @@ export const projetos: Projeto[] = [
     links: { online: 'https://diary-gamma-three.vercel.app' },
     exemplo: false,
   },
-  {
-    id: 'tkdesktop',
-    titulo: 'TK Desktop',
-    resumo: 'Este portfólio: um desktop no navegador, com janelas, relógio e um editor de pintura.',
-    problema: 'Um currículo comum não mostra como eu penso interfaces. O TK Desktop é o próprio portfólio como produto: design e código juntos.',
-    destaques: ['Editor de pintura com Fabric.js', 'Interface inspirada em sistema operacional', 'Layout adaptado ao celular'],
-    tecnologias: ['React', 'TypeScript', 'Vite', 'MUI', 'Fabric.js'],
-    imagem: '/projetos/tkdesktop.jpg',
-    links: { online: 'https://deskvite-gold.vercel.app', codigo: 'https://github.com/tiagokise/deskvite' },
-    exemplo: false,
-  },
 ]
 
 export const site: Site = {
