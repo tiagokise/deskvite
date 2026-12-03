@@ -52,7 +52,7 @@ export const perfil: Perfil = {
   foto: '/foto.jpg',
   curriculo: '/curriculo.pdf',
   contatos: {
-    email: 'seu-email@exemplo.com',
+    email: 'tiago.kise@hotmail.com',
     linkedin: 'https://www.linkedin.com/in/tiago-k-883271147/',
     github: 'https://github.com/tiagokise',
   },
