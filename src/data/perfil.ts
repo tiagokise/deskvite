@@ -73,17 +73,6 @@ export const projetos: Projeto[] = [
     exemplo: true,
   },
   {
-    id: 'eureka',
-    titulo: 'Plataforma Eureka Digital',
-    resumo: 'Plataforma educacional com planos de aula, trilhas e IA para educadores. (texto de exemplo)',
-    problema: 'Descreva aqui o que você construiu na plataforma e o impacto. (texto de exemplo)',
-    destaques: ['Destaque 1 (exemplo)', 'Destaque 2 (exemplo)', 'Destaque 3 (exemplo)'],
-    tecnologias: ['React', 'Next.js', 'Node.js'],
-    imagem: '/projetos/eureka.jpg',
-    links: { online: 'https://www.eurekadigital.app' },
-    exemplo: true,
-  },
-  {
     id: 'tkdesktop',
     titulo: 'TK Desktop',
     resumo: 'Este portfólio: um desktop no navegador, com janelas, relógio e um editor de pintura. (texto de exemplo)',
