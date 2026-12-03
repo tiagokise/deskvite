@@ -10,7 +10,6 @@ import { ExemploBanner } from "../../components/ExemploBanner/ExemploBanner";
 import { perfil, projetos, site } from "../../data/perfil";
 import { listExemplos } from "../../data/exemplo";
 import * as S from '../../styles/Home.styles'
-import bg from '../../assets/8038877_25101.jpg';
 import type { AppId } from "./apps";
 
 const showExemploBanner = import.meta.env.PROD && listExemplos(perfil, projetos, site).length > 0
@@ -18,7 +17,7 @@ const showExemploBanner = import.meta.env.PROD && listExemplos(perfil, projetos,
 export default function Home() {
   // Only one app is open at a time; "Sobre mim" greets every visitor.
   const [openApp, setOpenApp] = useState<AppId | null>('sobre')
-  const [background, setBackground] = useState<string>(bg)
+  const [background, setBackground] = useState<string | null>(null)
 
   // Builds a boolean setter for one app, so components keep the `setXOpen(bool)` API.
   const setterFor = useCallback(
@@ -36,7 +35,7 @@ export default function Home() {
     <S.Home>
       <ExemploBanner show={showExemploBanner} />
       <MenuBar openApp={open} clockOpen={openApp === 'clock'} setClockOpen={setterFor('clock')}/>
-      <S.Desktop background={background}>
+      <S.Desktop $background={background}>
         <SobreApp isOpen={openApp === 'sobre'} onClose={() => setterFor('sobre')(false)} onVerProjetos={() => open('projetos')} />
         <ProjetosApp isOpen={openApp === 'projetos'} onClose={() => setterFor('projetos')(false)} />
         <GalleryApp bgPreferencesOpen={openApp === 'gallery'} setBgPreferencesOpen={setterFor('gallery')} setBackground={setBackground}/>

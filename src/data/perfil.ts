@@ -56,11 +56,11 @@ export const perfil: Perfil = {
     linkedin: 'https://www.linkedin.com/in/tiago-k-883271147/',
     github: 'https://github.com/tiagokise',
   },
-  exemplo: true,
+  exemplo: false,
 }
 
 // A ordem do array é a ordem de exibição.
-// Textos escritos a partir do que cada site mostra — revise e marque `exemplo: false`.
+// Textos escritos a partir do que cada site mostra.
 export const projetos: Projeto[] = [
   {
     id: 'thialabs',
@@ -76,7 +76,7 @@ export const projetos: Projeto[] = [
     tecnologias: ['Next.js', 'Supabase'],
     imagem: '/projetos/thialabs.jpg',
     links: { online: 'https://thialabs.com.br' },
-    exemplo: true,
+    exemplo: false,
   },
   {
     id: 'arcademania',
@@ -91,7 +91,7 @@ export const projetos: Projeto[] = [
     tecnologias: ['Next.js'],
     imagem: '/projetos/arcademania.jpg',
     links: { online: 'https://games-psi-fawn.vercel.app' },
-    exemplo: true,
+    exemplo: false,
   },
   {
     id: 'vetorizador',
@@ -106,7 +106,7 @@ export const projetos: Projeto[] = [
     tecnologias: [],
     imagem: '/projetos/vetorizador.jpg',
     links: { online: 'https://vetorizador.vercel.app' },
-    exemplo: true,
+    exemplo: false,
   },
   {
     id: 'pixday',
@@ -121,7 +121,7 @@ export const projetos: Projeto[] = [
     tecnologias: [],
     imagem: '/projetos/pixday.jpg',
     links: { online: 'https://pixday.vercel.app' },
-    exemplo: true,
+    exemplo: false,
   },
   {
     id: 'calculadora',
@@ -136,7 +136,7 @@ export const projetos: Projeto[] = [
     tecnologias: [],
     imagem: '/projetos/calculadora.jpg',
     links: { online: 'https://app-calculator-self.vercel.app' },
-    exemplo: true,
+    exemplo: false,
   },
   {
     id: 'diario',
@@ -147,7 +147,7 @@ export const projetos: Projeto[] = [
     tecnologias: ['Next.js'],
     imagem: '/projetos/diario.jpg',
     links: { online: 'https://diary-gamma-three.vercel.app' },
-    exemplo: true,
+    exemplo: false,
   },
   {
     id: 'tkdesktop',
@@ -158,7 +158,7 @@ export const projetos: Projeto[] = [
     tecnologias: ['React', 'TypeScript', 'Vite', 'MUI', 'Fabric.js'],
     imagem: '/projetos/tkdesktop.jpg',
     links: { online: 'https://deskvite-gold.vercel.app', codigo: 'https://github.com/tiagokise/deskvite' },
-    exemplo: true,
+    exemplo: false,
   },
 ]
 
@@ -166,5 +166,5 @@ export const site: Site = {
   url: 'https://deskvite-gold.vercel.app',
   titulo: 'Tiago Kiseliauskas — Tech Lead · Full Stack',
   descricao: 'Uno duas carreiras: 15 anos como designer gráfico e, desde 2020, desenvolvimento full stack na Eureka Digital, hoje como Tech Lead.',
-  exemplo: true,
+  exemplo: false,
 }

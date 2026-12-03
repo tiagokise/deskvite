@@ -39,6 +39,16 @@ describe('AppWindow', () => {
   })
 })
 
+describe('AppWindow nome de arquivo', () => {
+  it('mostra o nome de arquivo decorativo sem mudar o rótulo', () => {
+    render(<AppWindow id="x" title="Sobre mim" filename="sobre-mim.txt" isOpen onClose={() => undefined}>oi</AppWindow>)
+    const deco = Array.from(el.querySelectorAll('[aria-hidden="true"]')).find((n) => n.textContent === 'sobre-mim.txt')
+    expect(deco).toBeTruthy()
+    const dialog = el.querySelector('[role="dialog"]') as HTMLElement
+    expect(document.getElementById(dialog.getAttribute('aria-labelledby') ?? '')?.textContent).toBe('Sobre mim')
+  })
+})
+
 describe('SobreApp', () => {
   it('mostra nome, cargo e os três botões', () => {
     render(<SobreApp isOpen onClose={() => undefined} onVerProjetos={() => undefined} />)

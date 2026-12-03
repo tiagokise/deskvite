@@ -1,56 +1,112 @@
-import styled from 'styled-components'
-import IconButton from '@mui/material/IconButton'
+import styled, { css, keyframes } from 'styled-components'
+import { DOCK_HEIGHT, DOCK_HEIGHT_MOBILE, MOBILE, colors, fonts, hardShadow } from '../../styles/theme'
 
-/** Dock height on top of the desktop area (fixed, overlays the bottom). */
-export const DOCK_HEIGHT = 92
+export { DOCK_HEIGHT }
 
-export const Window = styled.section<{ $width: number }>`
+const enter = keyframes`
+  from { opacity: 0; transform: translateX(-50%) scale(0.97); }
+  to { opacity: 1; transform: translateX(-50%) scale(1); }
+`
+
+export const Window = styled.section<{ $width: number; $fill?: boolean; $maximized?: boolean }>`
   position: absolute;
-  top: 16px;
+  top: 20px;
   left: 50%;
   transform: translateX(-50%);
-  width: min(${({ $width }) => $width}px, calc(100vw - 32px));
-  /* Stop above the dock, which overlays the bottom of the desktop. */
-  max-height: calc(100% - 16px - ${DOCK_HEIGHT}px - 8px);
+  width: min(${({ $width }) => $width}px, calc(100vw - 40px));
+  /* Stop above the dock, which floats over the bottom of the desktop. */
+  max-height: calc(100% - 20px - ${DOCK_HEIGHT}px);
+  ${({ $fill }) => $fill && css`height: calc(100% - 20px - ${DOCK_HEIGHT}px);`}
   display: flex;
   flex-direction: column;
-  background-color: #ccc;
-  border: 3px solid #00000020;
-  border-radius: 12px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  background-color: ${colors.white};
+  color: ${colors.ink};
+  border: 2px solid ${colors.ink};
+  border-radius: 8px;
+  box-shadow: ${hardShadow(6)};
   z-index: 50;
   outline: none;
-  font-family: 'Roboto', 'Helvetica', 'Arial', sans-serif;
+  font-family: ${fonts.body};
 
-  @media (max-width: 767px) {
-    inset: 0 0 ${DOCK_HEIGHT}px 0;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: ${enter} 120ms ease-out;
+  }
+
+  ${MOBILE} {
+    inset: 0 0 ${DOCK_HEIGHT_MOBILE}px 0;
     transform: none;
     width: auto;
+    height: auto;
     max-height: none;
     border-radius: 0;
     border: none;
+    box-shadow: none;
+    animation: none;
   }
+
+  ${({ $maximized }) =>
+    $maximized &&
+    css`
+      && {
+        position: fixed;
+        inset: 0;
+        transform: none;
+        width: auto;
+        height: auto;
+        max-height: none;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+        z-index: 1200;
+        animation: none;
+      }
+    `}
 `
 
 export const TitleBar = styled.header`
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 4px 4px 4px 16px;
-  border-bottom: 1px solid #00000020;
+  gap: 8px;
+  padding: 6px 6px 6px 12px;
+  border-bottom: 2px solid ${colors.ink};
+  flex-shrink: 0;
+`
+
+export const Dot = styled.span<{ $color: string }>`
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: ${({ $color }) => $color};
+  border: 1.5px solid ${colors.ink};
   flex-shrink: 0;
 `
 
 export const Title = styled.h2`
-  margin: 0;
-  font-size: 1rem;
-  font-weight: 600;
+  margin: 0 0 0 4px;
+  font-size: 0.9rem;
+  font-weight: 500;
 `
 
-export const CloseButton = styled(IconButton)``
+export const Filename = styled.span`
+  font-family: ${fonts.mono};
+  font-size: 0.75rem;
+  color: ${colors.text2};
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+`
 
-export const Content = styled.div`
+export const Actions = styled.div`
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+`
+
+export const Content = styled.div<{ $fill?: boolean }>`
   overflow: auto;
-  padding: 16px;
+  padding: ${({ $fill }) => ($fill ? '0' : '20px')};
   min-height: 0;
+  flex: ${({ $fill }) => ($fill ? '1' : 'initial')};
+  display: ${({ $fill }) => ($fill ? 'flex' : 'block')};
 `
