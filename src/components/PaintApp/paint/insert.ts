@@ -1,5 +1,5 @@
 import { Canvas, Circle, FabricImage, FabricObject, IText, Line, Rect } from 'fabric'
-import { fitImageScale, isImageFile } from './imageFit'
+import { encodeTarget, isImageFile } from './imageFit'
 
 export type ShapeKind = 'rect' | 'circle' | 'line'
 
@@ -41,12 +41,37 @@ const readAsDataUrl = (file: File) =>
     reader.readAsDataURL(file)
   })
 
-/** Inserts an image picked by the visitor. The file never leaves the browser. Returns null for non-images. */
+const loadImage = (src: string) =>
+  new Promise<HTMLImageElement>((resolve, reject) => {
+    const img = new Image()
+    img.onload = () => resolve(img)
+    img.onerror = () => reject(new Error('unreadable image'))
+    img.src = src
+  })
+
+/**
+ * Inserts an image picked by the visitor. The file never leaves the browser. Big photos are
+ * re-encoded near their displayed size so undo snapshots stay small. Returns null for non-images.
+ */
 export async function addImageFromFile(canvas: Canvas, file: File): Promise<FabricImage | null> {
   if (!isImageFile(file)) return null
   try {
-    const image = await FabricImage.fromURL(await readAsDataUrl(file))
-    image.scale(fitImageScale({ width: image.width, height: image.height }, { width: canvas.width, height: canvas.height }))
+    const original = await loadImage(await readAsDataUrl(file))
+    const target = encodeTarget(
+      { width: original.naturalWidth, height: original.naturalHeight },
+      { width: canvas.width, height: canvas.height }
+    )
+    let element: HTMLImageElement | HTMLCanvasElement = original
+    if (target.width < original.naturalWidth) {
+      const offscreen = document.createElement('canvas')
+      offscreen.width = target.width
+      offscreen.height = target.height
+      offscreen.getContext('2d')?.drawImage(original, 0, 0, target.width, target.height)
+      const keepAlpha = /png|gif|webp|svg/.test(file.type)
+      element = await loadImage(offscreen.toDataURL(keepAlpha ? 'image/png' : 'image/jpeg', 0.9))
+    }
+    const image = new FabricImage(element)
+    image.scale(target.displayScale)
     return place(canvas, image)
   } catch {
     return null // unreadable / corrupt image

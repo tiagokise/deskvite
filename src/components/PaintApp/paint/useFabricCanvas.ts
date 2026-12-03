@@ -1,6 +1,7 @@
 import { RefObject, useCallback, useEffect, useRef, useState } from 'react'
-import { Canvas, PencilBrush } from 'fabric'
+import { Canvas, FabricObject, PencilBrush } from 'fabric'
 import { createHistory } from './history'
+import { createSerialQueue } from './serialQueue'
 import { shortcutAction } from './shortcuts'
 import { deleteSelected } from './insert'
 import { PAGE_SIZES, PageSizeId, fitScale } from './pageSizes'
@@ -28,6 +29,8 @@ export type PaintApi = {
 }
 
 const PAGE_BACKGROUND = '#ffffff'
+// Extra object props kept in snapshots (eraser strokes are locked).
+const EXTRA_PROPS = ['selectable', 'evented']
 
 const downloadDataUrl = (dataUrl: string, fileName: string) => {
   const link = document.createElement('a')
@@ -43,7 +46,8 @@ const downloadDataUrl = (dataUrl: string, fileName: string) => {
 export function useFabricCanvas(stageRef: RefObject<HTMLDivElement>, active: boolean): PaintApi {
   const canvasRef = useRef<Canvas | null>(null)
   const historyRef = useRef(createHistory(30))
-  const restoringRef = useRef(false)
+  const restoreQueue = useRef(createSerialQueue()).current
+  const toolRef = useRef<Tool>('brush')
   const pageSizeRef = useRef<PageSizeId>('fit')
 
   const [tool, setTool] = useState<Tool>('brush')
@@ -60,7 +64,7 @@ export function useFabricCanvas(stageRef: RefObject<HTMLDivElement>, active: boo
 
   // Single place that defines the snapshot format.
   const serialize = useCallback(
-    (canvas: Canvas) => JSON.stringify({ pageSize: pageSizeRef.current, canvas: canvas.toJSON() }),
+    (canvas: Canvas) => JSON.stringify({ pageSize: pageSizeRef.current, canvas: canvas.toObject(EXTRA_PROPS) }),
     []
   )
 
@@ -75,6 +79,10 @@ export function useFabricCanvas(stageRef: RefObject<HTMLDivElement>, active: boo
     const container = { width: stage.clientWidth, height: stage.clientHeight }
     if (container.width <= 0 || container.height <= 0) return // hidden window
     const page = PAGE_SIZES.find((p) => p.id === pageSizeRef.current)
+    const fixed = !!page?.width && !!page.height
+    // Retina is pointless for fixed pages (always shown at ≤ 100%) and would blow past
+    // iOS Safari's 16.7M px canvas limit at devicePixelRatio 3.
+    canvas.enableRetinaScaling = !fixed
     if (!page?.width || !page.height) {
       canvas.setDimensions(container)
     } else {
@@ -93,28 +101,26 @@ export function useFabricCanvas(stageRef: RefObject<HTMLDivElement>, active: boo
 
   const commit = useCallback(() => {
     const canvas = canvasRef.current
-    if (!canvas || restoringRef.current) return
+    if (!canvas || restoreQueue.pending() > 0) return
     historyRef.current.push(serialize(canvas))
     syncHistoryFlags()
-  }, [serialize, syncHistoryFlags])
+  }, [restoreQueue, serialize, syncHistoryFlags])
 
-  const restore = useCallback(async (snapshot: string | null) => {
-    const canvas = canvasRef.current
-    if (!canvas || snapshot === null) return
-    restoringRef.current = true
-    try {
+  // Restores run one at a time in request order, so a slow image decode can't land after a newer undo.
+  const restore = useCallback((snapshot: string | null) => {
+    if (snapshot === null) return
+    void restoreQueue.run(async () => {
+      const canvas = canvasRef.current
+      if (!canvas) return
       const { canvas: json, pageSize: savedSize } = JSON.parse(snapshot)
       if (savedSize && savedSize !== pageSizeRef.current) changePageSize(savedSize)
       await canvas.loadFromJSON(json)
       canvas.requestRenderAll()
-    } finally {
-      restoringRef.current = false
-      syncHistoryFlags()
-    }
-  }, [syncHistoryFlags, changePageSize])
+    }).then(syncHistoryFlags)
+  }, [restoreQueue, syncHistoryFlags, changePageSize])
 
-  const undo = useCallback(() => { void restore(historyRef.current.undo()) }, [restore])
-  const redo = useCallback(() => { void restore(historyRef.current.redo()) }, [restore])
+  const undo = useCallback(() => restore(historyRef.current.undo()), [restore])
+  const redo = useCallback(() => restore(historyRef.current.redo()), [restore])
 
   // Create / dispose the canvas.
   useEffect(() => {
@@ -136,7 +142,11 @@ export function useFabricCanvas(stageRef: RefObject<HTMLDivElement>, active: boo
     historyRef.current.reset(serialize(canvas))
     syncHistoryFlags()
 
-    canvas.on('path:created', commit)
+    canvas.on('path:created', ({ path }: { path: FabricObject }) => {
+      // Eraser strokes paint white; lock them so "select" can't drag them away and reveal what's under.
+      if (toolRef.current === 'eraser') path.set({ selectable: false, evented: false })
+      commit()
+    })
     canvas.on('object:modified', commit)
 
     const observer = new ResizeObserver(applyLayout)
@@ -152,6 +162,7 @@ export function useFabricCanvas(stageRef: RefObject<HTMLDivElement>, active: boo
 
   // Tool, color and width → brush settings.
   useEffect(() => {
+    toolRef.current = tool
     const canvas = canvasRef.current
     if (!canvas) return
     canvas.isDrawingMode = tool !== 'select'

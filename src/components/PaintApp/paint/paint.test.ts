@@ -82,3 +82,41 @@ describe('isFullscreenSupported', () => {
     expect(isFullscreenSupported({} as Document)).toBe(false)
   })
 })
+
+import { createSerialQueue } from './serialQueue'
+import { encodeTarget } from './imageFit'
+
+describe('createSerialQueue (undo race)', () => {
+  it('applies restores in request order even when the first is slower', async () => {
+    const q = createSerialQueue()
+    const applied: string[] = []
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
+    q.run(async () => { await wait(30); applied.push('B (slow image)') })
+    q.run(async () => { await wait(1); applied.push('A (fast)') })
+    expect(q.pending()).toBe(2)
+    await q.idle()
+    expect(applied).toEqual(['B (slow image)', 'A (fast)'])
+    expect(q.pending()).toBe(0)
+  })
+  it('keeps going after a task rejects', async () => {
+    const q = createSerialQueue()
+    const applied: string[] = []
+    q.run(async () => { throw new Error('bad snapshot') })
+    q.run(async () => { applied.push('next') })
+    await q.idle()
+    expect(applied).toEqual(['next'])
+  })
+})
+
+describe('encodeTarget (photo downscale on insert)', () => {
+  it('re-encodes a huge photo at 2× its displayed size, capped by the page', () => {
+    const t = encodeTarget({ width: 6000, height: 4000 }, { width: 1920, height: 1080 })
+    // displayed ≈ 0.162 × 6000 = 972 wide → encoded ≈ 1944 wide, capped to page width 1920
+    expect(t.width).toBe(1620)
+    expect(t.height).toBe(1080)
+    expect(t.width * t.displayScale).toBeCloseTo(6000 * 0.162, 0)
+  })
+  it('keeps small images untouched', () => {
+    expect(encodeTarget({ width: 50, height: 40 }, { width: 1920, height: 1080 })).toEqual({ width: 50, height: 40, displayScale: 1 })
+  })
+})

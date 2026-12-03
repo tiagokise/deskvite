@@ -4,9 +4,10 @@ import HighlightOffTwoToneIcon from '@mui/icons-material/HighlightOffTwoTone'
 import FullscreenIcon from '@mui/icons-material/Fullscreen'
 import FullscreenExitIcon from '@mui/icons-material/FullscreenExit'
 import { useFullscreen } from './paint/fullscreen'
+import { PaintLoadBoundary } from './PaintLoadBoundary'
 import * as S from './PaintApp.styles'
 
-const PaintCanvas = lazy(() => import('./PaintCanvas'))
+const loadPaintCanvas = () => lazy(() => import('./PaintCanvas'))
 
 type PaintAppProps = {
   paintOpen: boolean;
@@ -17,6 +18,9 @@ export function PaintApp({ paintOpen, setPaintOpen }: PaintAppProps) {
   // Mount the editor on first open and keep it mounted so the drawing survives closing.
   const [hasOpened, setHasOpened] = useState(false)
   useEffect(() => { if (paintOpen) setHasOpened(true) }, [paintOpen])
+
+  // React caches a failed lazy import, so a retry needs a fresh one.
+  const [PaintCanvas, setPaintCanvas] = useState(loadPaintCanvas)
 
   const fullscreen = useFullscreen()
   const { exit } = fullscreen
@@ -44,9 +48,11 @@ export function PaintApp({ paintOpen, setPaintOpen }: PaintAppProps) {
           </S.WindowButton>
         </S.WindowButtons>
         {hasOpened && (
-          <Suspense fallback={<S.Loading><CircularProgress /></S.Loading>}>
-            <PaintCanvas active={paintOpen} />
-          </Suspense>
+          <PaintLoadBoundary onRetry={() => setPaintCanvas(loadPaintCanvas)}>
+            <Suspense fallback={<S.Loading><CircularProgress /></S.Loading>}>
+              <PaintCanvas active={paintOpen} />
+            </Suspense>
+          </PaintLoadBoundary>
         )}
       </S.ClockWrapper>
     </S.PaintApp>
