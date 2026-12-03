@@ -13,7 +13,8 @@ function render(ui: ReactElement) {
   el = document.createElement('div')
   document.body.appendChild(el)
   root = createRoot(el)
-  act(() => root!.render(ui))
+  const r = root
+  act(() => r.render(ui))
 }
 afterEach(() => {
   act(() => root?.unmount())
@@ -32,7 +33,7 @@ describe('AppWindow', () => {
   it('aberto tem role dialog rotulado pelo título e recebe foco', () => {
     render(<AppWindow id="x" title="Janela X" isOpen onClose={() => undefined}>oi</AppWindow>)
     const dialog = el.querySelector('[role="dialog"]') as HTMLElement
-    const labelId = dialog.getAttribute('aria-labelledby')!
+    const labelId = dialog.getAttribute('aria-labelledby') ?? ''
     expect(document.getElementById(labelId)?.textContent).toBe('Janela X')
     expect(document.activeElement).toBe(dialog)
   })

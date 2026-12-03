@@ -49,15 +49,15 @@ describe('ProjetosApp', () => {
     openCard(0)
     expect(cards()).toHaveLength(0)
     expect(el.textContent).toContain('Problema resolvido')
-    act(() => byText('Voltar')!.click())
+    act(() => (byText('Voltar') as HTMLElement).click())
     expect(cards()).toHaveLength(2)
   })
 
   it('detalhe mostra Ver online e Código com href do projeto', () => {
     mount()
     openCard(0)
-    expect(byText('Ver online')!.getAttribute('href')).toBe('https://a.app')
-    expect(byText('Código')!.getAttribute('href')).toBe('https://github.com/x/a')
+    expect((byText('Ver online') as HTMLElement).getAttribute('href')).toBe('https://a.app')
+    expect((byText('Código') as HTMLElement).getAttribute('href')).toBe('https://github.com/x/a')
   })
 
   it('projeto sem links não mostra Ver online nem Código', () => {
