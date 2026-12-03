@@ -46,7 +46,7 @@ export default function Home() {
         <ProjetosApp isOpen={openApp === 'projetos'} onClose={() => setterFor('projetos')(false)} />
         <JogosApp isOpen={openApp === 'jogos'} onClose={() => setterFor('jogos')(false)} />
         <TextoApp isOpen={openApp === 'texto'} onClose={() => setterFor('texto')(false)} />
-        <GalleryApp bgPreferencesOpen={openApp === 'gallery'} setBgPreferencesOpen={setterFor('gallery')} setBackground={setBackground}/>
+        <GalleryApp bgPreferencesOpen={openApp === "gallery"} setBgPreferencesOpen={setterFor("gallery")} background={background} setBackground={setBackground}/>
         <ClockApp clockOpen={openApp === 'clock'} setClockOpen={setterFor('clock')}/>
         <PaintApp paintOpen={openApp === 'paint'} setPaintOpen={setterFor('paint')}/>
       </S.Desktop>

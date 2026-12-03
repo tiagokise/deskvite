@@ -1,8 +1,9 @@
 import { Suspense, lazy, useEffect, useState } from 'react'
-import { CircularProgress, Tooltip } from '@mui/material'
-import HighlightOffTwoToneIcon from '@mui/icons-material/HighlightOffTwoTone'
+import { CircularProgress, IconButton, Tooltip } from '@mui/material'
 import FullscreenIcon from '@mui/icons-material/Fullscreen'
 import FullscreenExitIcon from '@mui/icons-material/FullscreenExit'
+import { AppWindow } from '../AppWindow/AppWindow'
+import { colors } from '../../styles/theme'
 import { useFullscreen } from './paint/fullscreen'
 import { PaintLoadBoundary } from './PaintLoadBoundary'
 import * as S from './PaintApp.styles'
@@ -10,9 +11,9 @@ import * as S from './PaintApp.styles'
 const loadPaintCanvas = () => lazy(() => import('./PaintCanvas'))
 
 type PaintAppProps = {
-  paintOpen: boolean;
-  setPaintOpen: (open: boolean) => void;
-};
+  paintOpen: boolean
+  setPaintOpen: (open: boolean) => void
+}
 
 export function PaintApp({ paintOpen, setPaintOpen }: PaintAppProps) {
   // Mount the editor on first open and keep it mounted so the drawing survives closing.
@@ -27,34 +28,36 @@ export function PaintApp({ paintOpen, setPaintOpen }: PaintAppProps) {
   // Leaving the app (close button or opening another app) also leaves fullscreen.
   useEffect(() => { if (!paintOpen) exit() }, [paintOpen, exit])
 
-  const maximized = paintOpen && fullscreen.isFullscreen
+  const fsLabel = fullscreen.isFullscreen ? 'Sair da tela cheia' : 'Tela cheia'
 
   return (
-    <S.PaintApp isOpen={paintOpen} $maximized={maximized}>
-      <S.ClockWrapper>
-        <S.WindowButtons>
-          {fullscreen.supported && (
-            <Tooltip title={fullscreen.isFullscreen ? 'Sair da tela cheia' : 'Tela cheia'}>
-              <S.WindowButton
-                aria-label={fullscreen.isFullscreen ? 'Sair da tela cheia' : 'Tela cheia'}
-                onClick={fullscreen.toggle}
-              >
-                {fullscreen.isFullscreen ? <FullscreenExitIcon /> : <FullscreenIcon />}
-              </S.WindowButton>
-            </Tooltip>
-          )}
-          <S.WindowButton aria-label="Fechar" onClick={() => setPaintOpen(false)}>
-            <HighlightOffTwoToneIcon />
-          </S.WindowButton>
-        </S.WindowButtons>
-        {hasOpened && (
-          <PaintLoadBoundary onRetry={() => setPaintCanvas(loadPaintCanvas)}>
-            <Suspense fallback={<S.Loading><CircularProgress /></S.Loading>}>
-              <PaintCanvas active={paintOpen} />
-            </Suspense>
-          </PaintLoadBoundary>
-        )}
-      </S.ClockWrapper>
-    </S.PaintApp>
+    <AppWindow
+      id="paint"
+      title="Pintura"
+      filename="sem-titulo.png"
+      width={1240}
+      fill
+      keepMounted={hasOpened}
+      maximized={paintOpen && fullscreen.isFullscreen}
+      isOpen={paintOpen}
+      onClose={() => setPaintOpen(false)}
+      actions={
+        fullscreen.supported && (
+          <Tooltip title={fsLabel}>
+            <IconButton size="small" aria-label={fsLabel} onClick={fullscreen.toggle} sx={{ color: colors.ink }}>
+              {fullscreen.isFullscreen ? <FullscreenExitIcon fontSize="small" /> : <FullscreenIcon fontSize="small" />}
+            </IconButton>
+          </Tooltip>
+        )
+      }
+    >
+      {hasOpened && (
+        <PaintLoadBoundary onRetry={() => setPaintCanvas(loadPaintCanvas)}>
+          <Suspense fallback={<S.Loading><CircularProgress /></S.Loading>}>
+            <PaintCanvas active={paintOpen} />
+          </Suspense>
+        </PaintLoadBoundary>
+      )}
+    </AppWindow>
   )
 }

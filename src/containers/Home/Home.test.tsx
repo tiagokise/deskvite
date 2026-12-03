@@ -31,7 +31,7 @@ function mount() {
   act(() => root.render(<Home />))
 }
 const dialogTitle = () => {
-  const d = el.querySelector('[role="dialog"]')
+  const d = Array.from(el.querySelectorAll('[role="dialog"]')).find((x) => !x.closest('[hidden]'))
   return d ? document.getElementById(d.getAttribute('aria-labelledby') ?? '')?.textContent : null
 }
 
@@ -61,6 +61,37 @@ describe('Home', () => {
     mount()
     act(() => (el.querySelector('nav[aria-label="Dock"] button[aria-label="Texto"]') as HTMLElement).click())
     expect(dialogTitle()).toBe('Texto')
+  })
+
+  it.each([
+    ['Relógio', 'Relógio'],
+    ['Fundos', 'Fundos'],
+    ['Pintura', 'Pintura'],
+  ])('dock %s abre a janela padrão "%s"', (botao, titulo) => {
+    mount()
+    act(() => (el.querySelector(`nav[aria-label="Dock"] button[aria-label="${botao}"]`) as HTMLElement).click())
+    const visiveis = Array.from(el.querySelectorAll('[role="dialog"]')).filter((d) => !d.closest('[hidden]'))
+    expect(visiveis).toHaveLength(1)
+    expect(dialogTitle()).toBe(titulo)
+    expect(visiveis[0].querySelector('button[aria-label="Fechar"]')).not.toBeNull()
+  })
+
+  it('relógio do menu abre a janela Relógio', () => {
+    mount()
+    act(() => (el.querySelector('button[title="Abrir o relógio"]') as HTMLElement).click())
+    expect(dialogTitle()).toBe('Relógio')
+  })
+
+  it('Fundos: escolher uma foto marca a opção e Papel volta ao padrão', () => {
+    mount()
+    act(() => (el.querySelector('nav[aria-label="Dock"] button[aria-label="Fundos"]') as HTMLElement).click())
+    const opcoes = () => Array.from(el.querySelectorAll('[role="dialog"] button[aria-pressed]')) as HTMLButtonElement[]
+    expect(opcoes()[0].getAttribute('aria-pressed')).toBe('true') // Papel
+    act(() => opcoes()[2].click())
+    expect(opcoes()[2].getAttribute('aria-pressed')).toBe('true')
+    expect(opcoes()[0].getAttribute('aria-pressed')).toBe('false')
+    act(() => opcoes()[0].click())
+    expect(opcoes()[0].getAttribute('aria-pressed')).toBe('true')
   })
 
   it('ícone Projetos da mesa abre Projetos', () => {

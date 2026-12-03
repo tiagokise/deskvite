@@ -1,13 +1,14 @@
 import { ChangeEvent, MouseEvent, ReactNode, useRef, useState } from 'react'
-import { Fab, Menu, MenuItem, ListItemIcon, Tooltip } from '@mui/material'
+import { Menu, MenuItem, ListItemIcon } from '@mui/material'
 import TextFieldsIcon from '@mui/icons-material/TextFields'
-import AddPhotoAlternateIcon from '@mui/icons-material/AddPhotoAlternate'
-import CategoryIcon from '@mui/icons-material/Category'
-import EmojiEmotionsIcon from '@mui/icons-material/EmojiEmotions'
-import DeleteIcon from '@mui/icons-material/Delete'
+import AddPhotoAlternateOutlinedIcon from '@mui/icons-material/AddPhotoAlternateOutlined'
+import CategoryOutlinedIcon from '@mui/icons-material/CategoryOutlined'
+import EmojiEmotionsOutlinedIcon from '@mui/icons-material/EmojiEmotionsOutlined'
+import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline'
 import CropSquareIcon from '@mui/icons-material/CropSquare'
 import CircleOutlinedIcon from '@mui/icons-material/CircleOutlined'
 import HorizontalRuleIcon from '@mui/icons-material/HorizontalRule'
+import { ToolButton } from '../ToolButton/ToolButton'
 import type { PaintApi } from './paint/useFabricCanvas'
 import { EMOJIS, ShapeKind, addEmoji, addImageFromFile, addShape, addText, deleteSelected } from './paint/insert'
 import * as S from './PaintApp.styles'
@@ -45,38 +46,27 @@ export function InsertTools({ api }: { api: PaintApi }) {
 
   return (
     <>
-      <Tooltip title="Texto" placement="right">
-        <Fab size="small" color="primary" aria-label="Texto" onClick={() => withCanvas((c) => addText(c, api.color))}>
-          <TextFieldsIcon />
-        </Fab>
-      </Tooltip>
-      <Tooltip title="Inserir imagem do computador" placement="right">
-        <Fab size="small" color="primary" aria-label="Inserir imagem" onClick={() => fileRef.current?.click()}>
-          <AddPhotoAlternateIcon />
-        </Fab>
-      </Tooltip>
+      <ToolButton label="Texto" onClick={() => withCanvas((c) => addText(c, api.color))}>
+        <TextFieldsIcon fontSize="small" />
+      </ToolButton>
+      <ToolButton label="Inserir imagem" onClick={() => fileRef.current?.click()}>
+        <AddPhotoAlternateOutlinedIcon fontSize="small" />
+      </ToolButton>
       <input ref={fileRef} type="file" accept="image/*" hidden onChange={onPickImage} />
-      <Tooltip title="Formas" placement="right">
-        <Fab size="small" color="primary" aria-label="Formas" onClick={open(setShapeAnchor)}>
-          <CategoryIcon />
-        </Fab>
-      </Tooltip>
+      <ToolButton label="Formas" onClick={open(setShapeAnchor)}>
+        <CategoryOutlinedIcon fontSize="small" />
+      </ToolButton>
       <Menu anchorEl={shapeAnchor} open={!!shapeAnchor} onClose={() => setShapeAnchor(null)}>
         {SHAPES.map((s) => (
-          <MenuItem
-            key={s.kind}
-            onClick={() => { setShapeAnchor(null); withCanvas((c) => addShape(c, s.kind, api.color)) }}
-          >
+          <MenuItem key={s.kind} onClick={() => { setShapeAnchor(null); withCanvas((c) => addShape(c, s.kind, api.color)) }}>
             <ListItemIcon>{s.icon}</ListItemIcon>
             {s.label}
           </MenuItem>
         ))}
       </Menu>
-      <Tooltip title="Adesivos" placement="right">
-        <Fab size="small" color="primary" aria-label="Adesivos" onClick={open(setEmojiAnchor)}>
-          <EmojiEmotionsIcon />
-        </Fab>
-      </Tooltip>
+      <ToolButton label="Adesivos" onClick={open(setEmojiAnchor)}>
+        <EmojiEmotionsOutlinedIcon fontSize="small" />
+      </ToolButton>
       <Menu anchorEl={emojiAnchor} open={!!emojiAnchor} onClose={() => setEmojiAnchor(null)}>
         <S.EmojiGrid>
           {EMOJIS.map((emoji) => (
@@ -91,16 +81,9 @@ export function InsertTools({ api }: { api: PaintApi }) {
           ))}
         </S.EmojiGrid>
       </Menu>
-      <Tooltip title="Apagar seleção (Delete)" placement="right">
-        <Fab
-          size="small"
-          color="primary"
-          aria-label="Apagar seleção"
-          onClick={() => { const c = api.getCanvas(); if (c && deleteSelected(c)) api.commit() }}
-        >
-          <DeleteIcon />
-        </Fab>
-      </Tooltip>
+      <ToolButton label="Apagar seleção (Delete)" onClick={() => { const c = api.getCanvas(); if (c && deleteSelected(c)) api.commit() }}>
+        <DeleteOutlineIcon fontSize="small" />
+      </ToolButton>
     </>
   )
 }

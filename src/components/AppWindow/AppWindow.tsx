@@ -21,6 +21,8 @@ type AppWindowProps = {
   actions?: ReactNode
   /** Change it when the window switches views: the content remounts, scrolled to the top. */
   viewKey?: string
+  /** Keep the content mounted (hidden) while closed, e.g. so a drawing survives closing. */
+  keepMounted?: boolean
   children?: ReactNode
 }
 
@@ -36,6 +38,7 @@ export function AppWindow({
   maximized,
   actions,
   viewKey,
+  keepMounted,
   children,
 }: AppWindowProps) {
   const ref = useRef<HTMLElement>(null)
@@ -43,10 +46,19 @@ export function AppWindow({
     if (isOpen) ref.current?.focus()
   }, [isOpen])
 
-  if (!isOpen) return null
+  if (!isOpen && !keepMounted) return null
   const titleId = `${id}-title`
   return (
-    <S.Window ref={ref} role="dialog" aria-labelledby={titleId} tabIndex={-1} $width={width} $fill={fill} $maximized={maximized}>
+    <S.Window
+      ref={ref}
+      role="dialog"
+      aria-labelledby={titleId}
+      tabIndex={-1}
+      hidden={!isOpen}
+      $width={width}
+      $fill={fill}
+      $maximized={maximized}
+    >
       <S.TitleBar>
         <S.Dot $color={colors.accent} aria-hidden="true" />
         <S.Dot $color={colors.yellow} aria-hidden="true" />

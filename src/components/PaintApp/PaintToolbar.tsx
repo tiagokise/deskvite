@@ -1,111 +1,82 @@
 import type { ChangeEvent, ReactNode } from 'react'
-import { Fab, Slider, Tooltip } from '@mui/material'
-import PanToolAltIcon from '@mui/icons-material/PanToolAlt'
-import BrushIcon from '@mui/icons-material/Brush'
-import CleaningServicesIcon from '@mui/icons-material/CleaningServices'
-import FormatColorFillIcon from '@mui/icons-material/FormatColorFill'
+import { Button, Tooltip } from '@mui/material'
+import PanToolAltOutlinedIcon from '@mui/icons-material/PanToolAltOutlined'
+import BrushOutlinedIcon from '@mui/icons-material/BrushOutlined'
+import CleaningServicesOutlinedIcon from '@mui/icons-material/CleaningServicesOutlined'
 import UndoIcon from '@mui/icons-material/Undo'
 import RedoIcon from '@mui/icons-material/Redo'
-import DeleteSweepIcon from '@mui/icons-material/DeleteSweep'
-import SaveTwoToneIcon from '@mui/icons-material/SaveTwoTone'
+import DeleteSweepOutlinedIcon from '@mui/icons-material/DeleteSweepOutlined'
+import DownloadIcon from '@mui/icons-material/Download'
+import { ToolButton, ToolDivider } from '../ToolButton/ToolButton'
 import type { PaintApi, Tool } from './paint/useFabricCanvas'
+import { InsertTools } from './InsertTools'
+import { PageSizeMenu } from './PageSizeMenu'
+import { BrushWidthMenu } from './BrushWidthMenu'
 import * as S from './PaintApp.styles'
 
-type PaintToolbarProps = {
-  api: PaintApi
-  swatchColors: string[]
-  /** Extra controls rendered after the tool buttons. */
-  extra?: ReactNode
-}
-
-const TOOLS: { id: Tool; label: string; icon: ReactNode }[] = [
-  { id: 'select', label: 'Selecionar e mover', icon: <PanToolAltIcon /> },
-  { id: 'brush', label: 'Pincel', icon: <BrushIcon /> },
-  { id: 'eraser', label: 'Borracha', icon: <CleaningServicesIcon /> },
+export const SWATCHES = [
+  '#000000', '#FFFFFF', '#FF5B2E', '#FFD34D', '#7FD1B9', '#B9A7F5',
+  '#8EC5FF', '#E63946', '#2A9D8F', '#1D4ED8', '#8D5524', '#9CA3AF',
 ]
 
-export function PaintToolbar({ api, swatchColors, extra }: PaintToolbarProps) {
+const TOOLS: { id: Tool; label: string; icon: ReactNode }[] = [
+  { id: 'select', label: 'Selecionar e mover', icon: <PanToolAltOutlinedIcon fontSize="small" /> },
+  { id: 'brush', label: 'Pincel', icon: <BrushOutlinedIcon fontSize="small" /> },
+  { id: 'eraser', label: 'Borracha', icon: <CleaningServicesOutlinedIcon fontSize="small" /> },
+]
+
+/** Single top toolbar: tools | insert | color | width | history | page | save. */
+export function PaintToolbar({ api }: { api: PaintApi }) {
   return (
-    <S.Toolbar>
+    <S.Toolbar role="toolbar" aria-label="Ferramentas de pintura">
       {TOOLS.map((t) => (
-        <Tooltip key={t.id} title={t.label} placement="right">
-          <Fab
-            size="small"
-            color={api.tool === t.id ? 'secondary' : 'primary'}
-            aria-label={t.label}
-            aria-pressed={api.tool === t.id}
-            onClick={() => api.setTool(t.id)}
-          >
-            {t.icon}
-          </Fab>
-        </Tooltip>
+        <ToolButton key={t.id} label={t.label} active={api.tool === t.id} onClick={() => api.setTool(t.id)}>
+          {t.icon}
+        </ToolButton>
       ))}
-      {extra}
-      <Tooltip title="Escolher cor" placement="right">
-        <Fab size="small" color="primary" aria-label="Escolher cor">
-          <S.ColorInput type="color" value={api.color} onChange={(e: ChangeEvent<HTMLInputElement>) => api.setColor(e.target.value)} />
-          <FormatColorFillIcon />
-        </Fab>
-      </Tooltip>
-      <S.SwatchWrapper>
-        {swatchColors.map((c) => (
-          <S.Swatch
-            key={c}
-            role="button"
-            aria-label={`Cor ${c}`}
-            $selected={api.color.toLowerCase() === c.toLowerCase()}
-            style={{ background: c }}
-            onClick={() => api.setColor(c)}
-          />
-        ))}
-      </S.SwatchWrapper>
-      <Tooltip title={`Espessura: ${api.brushWidth}px`} placement="right">
-        <S.SliderWrapper>
-          <Slider
-            orientation="vertical"
-            sx={{
-              height: 100,
-              // Thumb diameter mirrors the brush width (min 8px so it stays grabbable).
-              '& .MuiSlider-thumb': {
-                width: Math.max(8, api.brushWidth),
-                height: Math.max(8, api.brushWidth),
-                transition: 'width 0.1s, height 0.1s, box-shadow 0.15s',
-                // Thin halo so it doesn't hide the size preview.
-                '&:hover, &.Mui-focusVisible, &.Mui-active': { boxShadow: '0 0 0 4px rgba(25, 118, 210, 0.2)' },
-              },
-            }}
-            min={1}
-            max={40}
-            value={api.brushWidth}
-            onChange={(_e, v) => api.setBrushWidth(v as number)}
-            aria-label="Espessura do pincel"
-          />
-        </S.SliderWrapper>
-      </Tooltip>
-      <Tooltip title="Desfazer (Ctrl/Cmd+Z)" placement="right">
-        <span>
-          <Fab size="small" color="primary" aria-label="Desfazer" disabled={!api.canUndo} onClick={api.undo}>
-            <UndoIcon />
-          </Fab>
-        </span>
-      </Tooltip>
-      <Tooltip title="Refazer (Shift+Ctrl/Cmd+Z)" placement="right">
-        <span>
-          <Fab size="small" color="primary" aria-label="Refazer" disabled={!api.canRedo} onClick={api.redo}>
-            <RedoIcon />
-          </Fab>
-        </span>
-      </Tooltip>
-      <Tooltip title="Limpar tudo" placement="right">
-        <Fab size="small" color="primary" aria-label="Limpar tudo" onClick={api.clear}>
-          <DeleteSweepIcon />
-        </Fab>
-      </Tooltip>
-      <Tooltip title="Salvar como PNG" placement="right">
-        <Fab size="small" color="primary" aria-label="Salvar como PNG" onClick={api.save}>
-          <SaveTwoToneIcon />
-        </Fab>
-      </Tooltip>
+      <ToolDivider />
+      <InsertTools api={api} />
+      <ToolDivider />
+
+      <S.Group>
+        <Tooltip title="Escolher qualquer cor">
+          <S.ColorWell style={{ background: api.color }}>
+            <S.ColorInput
+              type="color"
+              aria-label="Escolher cor"
+              value={api.color}
+              onChange={(e: ChangeEvent<HTMLInputElement>) => api.setColor(e.target.value)}
+            />
+          </S.ColorWell>
+        </Tooltip>
+        <S.Swatches>
+          {SWATCHES.map((c) => (
+            <S.Swatch
+              key={c}
+              type="button"
+              aria-label={`Cor ${c}`}
+              aria-pressed={api.color.toLowerCase() === c.toLowerCase()}
+              style={{ background: c }}
+              onClick={() => api.setColor(c)}
+            />
+          ))}
+        </S.Swatches>
+      </S.Group>
+      <ToolDivider />
+
+      <BrushWidthMenu api={api} />
+      <ToolDivider />
+
+      <ToolButton label="Desfazer (Ctrl/Cmd+Z)" disabled={!api.canUndo} onClick={api.undo}><UndoIcon fontSize="small" /></ToolButton>
+      <ToolButton label="Refazer (Shift+Ctrl/Cmd+Z)" disabled={!api.canRedo} onClick={api.redo}><RedoIcon fontSize="small" /></ToolButton>
+      <ToolButton label="Limpar tudo" onClick={api.clear}><DeleteSweepOutlinedIcon fontSize="small" /></ToolButton>
+      <ToolDivider />
+      <PageSizeMenu api={api} />
+
+      <S.Spacer />
+      <Button variant="contained" color="secondary" size="small" startIcon={<DownloadIcon />} onClick={api.save} sx={{ flexShrink: 0 }}>
+        Salvar PNG
+      </Button>
     </S.Toolbar>
   )
 }

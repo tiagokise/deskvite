@@ -28,6 +28,10 @@ export const Window = styled.section<{ $width: number; $fill?: boolean; $maximiz
   outline: none;
   font-family: ${fonts.body};
 
+  &[hidden] {
+    display: none;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     animation: ${enter} 120ms ease-out;
   }

@@ -20,13 +20,6 @@ export const Toolbar = styled.div`
   flex-shrink: 0;
 `
 
-export const Divider = styled.span`
-  width: 1.5px;
-  height: 22px;
-  margin: 0 6px;
-  background: ${colors.dot};
-`
-
 export const Page = styled.div`
   flex: 1;
   min-height: 0;
