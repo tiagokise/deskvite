@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<!--
+  Currículo de Tiago Kiseliauskas — fonte do public/curriculo.pdf.
+  Edite este arquivo e gere o PDF de novo com:  sh curriculo/gerar-pdf.sh
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Tiago Kiseliauskas — Currículo</title>
+<style>
+  @font-face { font-family: 'Fraunces'; font-weight: 500; src: url('../node_modules/@fontsource/fraunces/files/fraunces-latin-500-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Plex Mono'; font-weight: 400; src: url('../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Plex Mono'; font-weight: 500; src: url('../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Roboto'; font-weight: 400; src: url('../node_modules/@fontsource/roboto/files/roboto-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Roboto'; font-weight: 500; src: url('../node_modules/@fontsource/roboto/files/roboto-latin-500-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Roboto'; font-weight: 700; src: url('../node_modules/@fontsource/roboto/files/roboto-latin-700-normal.woff2') format('woff2'); }
+
+  :root { --ink: #1a1a1a; --text2: #444; --muted: #8a8476; --accent: #ff5b2e; --line: #d6cfc2; --chip: #f4f0e8; }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; }
+  body { font-family: 'Roboto', sans-serif; color: var(--ink); font-size: 9.6pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; padding: 15mm 16mm 13mm; display: flex; flex-direction: column; }
+  a { color: inherit; text-decoration: none; }
+
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 10mm; padding-bottom: 5mm; border-bottom: 2px solid var(--ink); }
+  .logo { font-family: 'Plex Mono', monospace; font-size: 8pt; font-weight: 500; letter-spacing: .02em; margin-bottom: 3mm; }
+  .logo b { color: var(--accent); }
+  h1 { font-family: 'Fraunces', serif; font-weight: 500; font-size: 30pt; line-height: 1; letter-spacing: -.01em; }
+  .cargo { font-family: 'Plex Mono', monospace; font-size: 10pt; margin-top: 2.5mm; }
+  .contato { font-family: 'Plex Mono', monospace; font-size: 8.2pt; text-align: right; line-height: 1.7; color: var(--text2); white-space: nowrap; }
+  .contato strong { color: var(--ink); font-weight: 500; }
+
+  .resumo { font-size: 10.4pt; line-height: 1.5; margin: 5mm 0 1mm; color: var(--ink); }
+  .disp { font-family: 'Plex Mono', monospace; font-size: 8.2pt; color: var(--text2); }
+  .disp::before { content: '● '; color: var(--accent); }
+
+  .cols { display: grid; grid-template-columns: 1fr 52mm; gap: 9mm; margin-top: 6mm; flex: 1; }
+  h2 { font-family: 'Plex Mono', monospace; font-size: 8pt; font-weight: 500; text-transform: uppercase; letter-spacing: .12em; color: var(--accent); margin-bottom: 3mm; }
+  section + section { margin-top: 6mm; }
+
+  .job + .job { margin-top: 4.5mm; }
+  .job-top { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .job h3 { font-size: 10.6pt; font-weight: 700; }
+  .job .onde { font-weight: 400; color: var(--text2); }
+  .when { font-family: 'Plex Mono', monospace; font-size: 8pt; color: var(--text2); white-space: nowrap; }
+  .job p { color: var(--text2); margin-top: 1mm; }
+  ul { list-style: none; margin-top: 1.5mm; }
+  li { position: relative; padding-left: 4mm; color: var(--text2); }
+  li + li { margin-top: .8mm; }
+  li::before { content: ''; position: absolute; left: 0; top: .62em; width: 1.6mm; height: 1.6mm; background: var(--ink); }
+
+  .proj { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm 6mm; }
+  .proj div h4 { font-size: 9.6pt; font-weight: 700; }
+  .proj div h4 span { display: block; margin: .2mm 0 .6mm; font-family: 'Plex Mono', monospace; font-weight: 400; font-size: 7.4pt; color: var(--muted); }
+  .proj div p { color: var(--text2); font-size: 8.8pt; line-height: 1.4; }
+
+  aside section + section { margin-top: 6mm; }
+  .chips { display: flex; flex-wrap: wrap; gap: 1.6mm; }
+  .chip { font-family: 'Plex Mono', monospace; font-size: 7.8pt; background: var(--chip); border: 1px solid var(--ink); border-radius: 99px; padding: .6mm 2.4mm; }
+  .side-list li { color: var(--ink); }
+  .edu h3 { font-size: 9.8pt; font-weight: 700; }
+  .edu p { color: var(--text2); }
+  .links p { font-family: 'Plex Mono', monospace; font-size: 7.8pt; color: var(--text2); line-height: 1.6; word-break: break-all; }
+  .links p strong { display: block; font-weight: 500; color: var(--ink); font-family: 'Roboto', sans-serif; font-size: 8.6pt; margin-top: 1.6mm; }
+  .links p strong:first-child { margin-top: 0; }
+
+  footer { font-family: 'Plex Mono', monospace; font-size: 7.6pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 3mm; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <div class="logo">TK<b>●</b>system / curriculo.pdf</div>
+      <h1>Tiago Kiseliauskas</h1>
+      <div class="cargo">Tech Lead · Desenvolvedor Full Stack</div>
+    </div>
+    <div class="contato">
+      <strong>São Paulo, SP</strong><br>
+      <a href="mailto:tiago.kise@hotmail.com">tiago.kise@hotmail.com</a><br>
+      <a href="https://www.linkedin.com/in/tiago-k-883271147/">linkedin.com/in/tiago-k-883271147</a><br>
+      <a href="https://github.com/tiagokise">github.com/tiagokise</a>
+    </div>
+  </header>
+
+  <p class="resumo">Uno duas carreiras: 15 anos como designer gráfico e, desde 2020, desenvolvimento full stack na Eureka Digital, hoje como Tech Lead. Transformo layouts em produtos que funcionam de verdade, com interfaces cuidadas no front e APIs sólidas no back. Também trabalho com experiências em realidade virtual e aumentada (A-Frame).</p>
+  <p class="disp">Aberto a presencial, híbrido ou remoto</p>
+
+  <div class="cols">
+    <main>
+      <section>
+        <h2>Experiência</h2>
+        <div class="job">
+          <div class="job-top">
+            <h3>Tech Lead · Full Stack <span class="onde">— Eureka Digital</span></h3>
+            <span class="when">2020 — atual</span>
+          </div>
+          <p>Entrei como desenvolvedor front-end e assumi a liderança técnica do time.</p>
+          <ul>
+            <li>Liderança técnica: decisões de arquitetura, revisão de código e acompanhamento do time</li>
+            <li>Interfaces em React e Next.js, do layout à entrega em produção</li>
+            <li>APIs e integrações em Node.js e TypeScript</li>
+            <li>Experiências de realidade virtual e aumentada para a web com A-Frame</li>
+          </ul>
+        </div>
+        <div class="job">
+          <div class="job-top">
+            <h3>Designer Gráfico</h3>
+            <span class="when">15 anos de carreira</span>
+          </div>
+          <ul>
+            <li>Identidade visual, peças gráficas e layouts para impresso e digital</li>
+            <li>Base que hoje levo para o código: tipografia, hierarquia e atenção ao detalhe</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Projetos pessoais</h2>
+        <div class="proj">
+          <div><h4>Thia Labs <span>thialabs.com.br</span></h4><p>Loja de personalizados com catálogo por ocasião e orçamento pelo WhatsApp. Next.js e Supabase.</p></div>
+          <div><h4>ArcadeMania <span>games-psi-fawn.vercel.app</span></h4><p>8 jogos clássicos para o navegador, sem anúncios, com rankings por nível.</p></div>
+          <div><h4>Vetorizador <span>vetorizador.vercel.app</span></h4><p>Converte PNG/JPG em SVG no próprio navegador, sem enviar a imagem a servidores.</p></div>
+          <div><h4>PixDay <span>pixday.vercel.app</span></h4><p>Controle de mesada com calendário, tarefas com valor em reais e saldo do mês.</p></div>
+          <div><h4>Calculadora de Preços <span>app-calculator-self.vercel.app</span></h4><p>Compara o preço por unidade para mostrar qual produto compensa.</p></div>
+          <div><h4>Diário <span>diary-gamma-three.vercel.app</span></h4><p>Diário pessoal com calendário e páginas no estilo caderno.</p></div>
+        </div>
+      </section>
+    </main>
+
+    <aside>
+      <section>
+        <h2>Tecnologias</h2>
+        <div class="chips">
+          <span class="chip">React</span><span class="chip">Next.js</span><span class="chip">TypeScript</span>
+          <span class="chip">JavaScript</span><span class="chip">Node.js</span><span class="chip">Supabase</span>
+          <span class="chip">A-Frame</span><span class="chip">VR/AR</span><span class="chip">HTML/CSS</span>
+        </div>
+      </section>
+      <section>
+        <h2>Diferenciais</h2>
+        <ul class="side-list">
+          <li>Olhar de designer no desenvolvimento</li>
+          <li>Do layout ao deploy</li>
+          <li>Experiência liderando time</li>
+        </ul>
+      </section>
+      <section class="edu">
+        <h2>Formação</h2>
+        <h3>Design Gráfico</h3>
+        <p>Escola Panamericana de Arte</p>
+      </section>
+      <section class="links">
+        <h2>Portfólio</h2>
+        <p><strong>TK System</strong><a href="https://deskvite-gold.vercel.app">deskvite-gold.vercel.app</a></p>
+      </section>
+    </aside>
+  </div>
+
+  <footer>
+    <span>Tiago Kiseliauskas · Tech Lead · Full Stack</span>
+    <span>deskvite-gold.vercel.app</span>
+  </footer>
+</div>
+</body>
+</html>
