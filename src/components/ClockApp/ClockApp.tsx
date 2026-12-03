@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import * as S from './ClockApp.styles';
 import HighlightOffTwoToneIcon from '@mui/icons-material/HighlightOffTwoTone';
 import { Rnd } from 'react-rnd';
+import { useMediaQuery } from '@mui/material';
 
 const CLOCK_SIZE = 204;
 
@@ -17,6 +18,8 @@ type ClockAppProps = {
 export function ClockApp({ clockOpen, setClockOpen }: ClockAppProps) {
   const [position, setPosition] = useState(centeredPosition);
   const [value, setValue] = useState(new Date());
+  // On phones the clock stays centered: dragging fights with page scrolling.
+  const isPhone = useMediaQuery('(max-width:767px)');
 
   useEffect(() => {
     if (!clockOpen) return;
@@ -27,7 +30,7 @@ export function ClockApp({ clockOpen, setClockOpen }: ClockAppProps) {
   // Re-center every time the clock is opened.
   useEffect(() => {
     if (clockOpen) setPosition(centeredPosition());
-  }, [clockOpen]);
+  }, [clockOpen, isPhone]);
 
   return (
     <Rnd
@@ -35,6 +38,7 @@ export function ClockApp({ clockOpen, setClockOpen }: ClockAppProps) {
       position={position}
       onDragStop={(_e, d) => setPosition({ x: d.x, y: d.y })}
       enableResizing={false}
+      disableDragging={isPhone}
       bounds="parent"
       style={{ zIndex: 99, pointerEvents: clockOpen ? 'auto' : 'none' }}
     >

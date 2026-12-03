@@ -36,7 +36,7 @@ export function ProjetosApp({ isOpen, onClose, projetos = todosProjetos }: Proje
               Voltar
             </Button>
           </S.Row>
-          <S.Image src={aberto.imagem} alt={aberto.titulo} />
+          <S.DetailImage src={aberto.imagem} alt={aberto.titulo} />
           <S.DetailTitle>
             {aberto.titulo}
             <ExemploBadge exemplo={aberto.exemplo} />

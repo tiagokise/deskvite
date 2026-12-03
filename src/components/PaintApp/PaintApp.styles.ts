@@ -14,6 +14,16 @@ export const PaintApp = styled(Window)<any>`
     overflow: hidden;
     display: ${isOpen ? 'grid' : 'none'};
     grid-template: 100% / 100%;
+
+    /* Phones: fill the desktop area above the dock (fullscreen mode keeps its own rules). */
+    @media (max-width: 767px) {
+      ${$maximized ? '' : css`
+        inset: 0 0 92px 0;
+        width: auto;
+        height: auto;
+        border-radius: 0;
+      `}
+    }
   `}
 `
 

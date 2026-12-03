@@ -83,3 +83,8 @@ export const Row = styled.div`
   gap: 8px;
   align-items: center;
 `
+
+export const DetailImage = styled(Image)`
+  max-width: 560px;
+  border-radius: 8px;
+`
