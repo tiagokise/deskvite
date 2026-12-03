@@ -1,11 +1,20 @@
 import type { Contatos } from '../../data/perfil'
 
-export type ContactLink = { id: 'email' | 'linkedin' | 'github' | 'whatsapp'; label: string; href: string }
+export type ContactLink = { id: 'email' | 'telefone' | 'linkedin' | 'github' | 'whatsapp'; label: string; href: string }
 
-/** Direct contact links in display order; WhatsApp only when filled in. */
+/** "5511986166687" → "(11) 98616-6687"; "551132165432" → "(11) 3216-5432". */
+export function formatTelefone(digits: string): string {
+  const local = digits.replace(/^55/, '')
+  const ddd = local.slice(0, 2)
+  const num = local.slice(2)
+  return `(${ddd}) ${num.slice(0, -4)}-${num.slice(-4)}`
+}
+
+/** Direct contact links in display order; phone and WhatsApp only when filled in. */
 export function contactLinks(c: Contatos): ContactLink[] {
   return [
     { id: 'email', label: 'Enviar e-mail', href: `mailto:${c.email}` },
+    ...(c.telefone ? [{ id: 'telefone' as const, label: formatTelefone(c.telefone), href: `tel:+${c.telefone}` }] : []),
     { id: 'linkedin', label: 'LinkedIn', href: c.linkedin },
     { id: 'github', label: 'GitHub', href: c.github },
     ...(c.whatsapp ? [{ id: 'whatsapp' as const, label: 'WhatsApp', href: `https://wa.me/${c.whatsapp}` }] : []),

@@ -6,13 +6,13 @@
  *   aviso no topo e o `vite build` lista no terminal o que falta.
  * - Arquivos ficam em `public/` e são referenciados a partir da raiz ("/foto.jpg").
  *   Imagens de projeto: `public/projetos/`, até ~200 KB, 1200×750 (16:10), WebP ou JPG.
- * - WhatsApp (opcional): só dígitos com DDI e DDD, ex. "5511999999999".
- *   Sem WhatsApp, o botão não aparece.
+ * - Telefone e WhatsApp (opcionais): só dígitos com DDI e DDD, ex. "5511999999999".
+ *   Sem o campo preenchido, o botão correspondente não aparece.
  *
  * Este arquivo também é lido pelo `vite.config.ts` (meta tags): não importe nada do navegador aqui.
  */
 
-export type Contatos = { email: string; linkedin: string; github: string; whatsapp?: string }
+export type Contatos = { email: string; telefone?: string; linkedin: string; github: string; whatsapp?: string }
 
 export type Perfil = {
   nome: string
@@ -53,6 +53,7 @@ export const perfil: Perfil = {
   curriculo: '/curriculo.pdf',
   contatos: {
     email: 'tiago.kise@hotmail.com',
+    telefone: '5511986166687',
     linkedin: 'https://www.linkedin.com/in/tiago-k-883271147/',
     github: 'https://github.com/tiagokise',
   },

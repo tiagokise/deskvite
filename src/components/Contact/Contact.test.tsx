@@ -20,6 +20,15 @@ describe('contactLinks', () => {
     const wa = contactLinks({ ...contatos, whatsapp: '5511999999999' }).find((l) => l.id === 'whatsapp')
     expect(wa?.href).toBe('https://wa.me/5511999999999')
   })
+  it('com telefone gera link tel: com o número formatado, logo após o e-mail', () => {
+    const links = contactLinks({ ...contatos, telefone: '5511986166687' })
+    expect(links.map((l) => l.id)).toEqual(['email', 'telefone', 'linkedin', 'github'])
+    expect(links[1]).toMatchObject({ href: 'tel:+5511986166687', label: '(11) 98616-6687' })
+  })
+  it('telefone fixo (8 dígitos) também é formatado', () => {
+    const tel = contactLinks({ ...contatos, telefone: '551132165432' }).find((l) => l.id === 'telefone')
+    expect(tel?.label).toBe('(11) 3216-5432')
+  })
   it('e-mail vira mailto', () => {
     expect(contactLinks(contatos)[0].href).toBe('mailto:a@b.co')
   })

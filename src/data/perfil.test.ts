@@ -28,6 +28,9 @@ describe('dados do perfil', () => {
     for (const l of links) expect(l).toMatch(/^https:\/\//)
   })
 
+  it('telefone, se presente, só tem dígitos com DDI', () => {
+    if (perfil.contatos.telefone !== undefined) expect(perfil.contatos.telefone).toMatch(/^55\d{10,11}$/)
+  })
   it('whatsapp, se presente, só tem dígitos', () => {
     if (perfil.contatos.whatsapp !== undefined) expect(perfil.contatos.whatsapp).toMatch(/^\d{12,13}$/)
   })
