@@ -71,9 +71,10 @@ describe('Home', () => {
     expect(dialogTitle()).toBe('Projetos')
   })
 
-  it('post-it mostra a disponibilidade', () => {
+  it('não mostra disponibilidade para vagas (sem post-it nem texto)', () => {
     mount()
-    expect(el.querySelector('[data-testid="post-it"]')?.textContent).toContain('presencial, híbrido ou remoto')
+    expect(el.querySelector('[data-testid="post-it"]')).toBeNull()
+    expect(el.textContent).not.toContain('presencial')
   })
 
   it('Ver projetos dentro de Sobre mim troca para Projetos', () => {

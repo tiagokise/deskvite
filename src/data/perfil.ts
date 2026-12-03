@@ -46,7 +46,6 @@ export const perfil: Perfil = {
   cargo: 'Tech Lead · Desenvolvedor Full Stack',
   resumo:
     'Uno duas carreiras: 15 anos como designer gráfico e, desde 2020, desenvolvimento full stack na Eureka Digital, hoje como Tech Lead. Transformo layouts em produtos que funcionam de verdade, com interfaces cuidadas no front e APIs sólidas no back. Também trabalho com experiências em realidade virtual e aumentada (A-Frame).',
-  disponibilidade: 'Aberto a presencial, híbrido ou remoto',
   localizacao: 'São Paulo',
   tecnologias: ['React', 'Next.js', 'Node.js', 'TypeScript', 'A-Frame', 'VR/AR'],
   foto: '/foto.jpg',
