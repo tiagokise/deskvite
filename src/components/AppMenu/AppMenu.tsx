@@ -3,6 +3,7 @@ import PersonOutlineIcon from '@mui/icons-material/PersonOutline';
 import WorkOutlineIcon from '@mui/icons-material/WorkOutline';
 import SportsEsportsOutlinedIcon from '@mui/icons-material/SportsEsportsOutlined';
 import BrushOutlinedIcon from '@mui/icons-material/BrushOutlined';
+import TextFieldsOutlinedIcon from '@mui/icons-material/TextFieldsOutlined';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import WallpaperOutlinedIcon from '@mui/icons-material/WallpaperOutlined';
 import { colors } from '../../styles/theme';
@@ -19,6 +20,7 @@ const DOCK: { id: AppId; label: string; color: string; icon: ReactNode }[] = [
   { id: 'projetos', label: 'Projetos', color: colors.yellow, icon: <WorkOutlineIcon /> },
   { id: 'jogos', label: 'Jogos', color: colors.mint, icon: <SportsEsportsOutlinedIcon /> },
   { id: 'paint', label: 'Pintura', color: colors.lilac, icon: <BrushOutlinedIcon /> },
+  { id: 'texto', label: 'Texto', color: colors.sky, icon: <TextFieldsOutlinedIcon /> },
   { id: 'clock', label: 'Relógio', color: colors.white, icon: <AccessTimeIcon /> },
   { id: 'gallery', label: 'Fundos', color: colors.white, icon: <WallpaperOutlinedIcon /> },
 ];

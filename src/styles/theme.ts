@@ -10,6 +10,7 @@ export const colors = {
   yellow: '#ffd34d',
   mint: '#7fd1b9',
   lilac: '#b9a7f5',
+  sky: '#8ec5ff',
   white: '#ffffff',
   text2: '#444444',
 } as const

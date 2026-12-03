@@ -57,6 +57,12 @@ describe('Home', () => {
     expect(el.querySelector('iframe')).not.toBeNull()
   })
 
+  it('dock Texto abre a janela Texto', () => {
+    mount()
+    act(() => (el.querySelector('nav[aria-label="Dock"] button[aria-label="Texto"]') as HTMLElement).click())
+    expect(dialogTitle()).toBe('Texto')
+  })
+
   it('ícone Projetos da mesa abre Projetos', () => {
     mount()
     const mesa = el.querySelector('[aria-label="Ícones da mesa"]') as HTMLElement

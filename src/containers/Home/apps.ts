@@ -1,1 +1,1 @@
-export type AppId = 'sobre' | 'projetos' | 'jogos' | 'clock' | 'paint' | 'gallery'
+export type AppId = 'sobre' | 'projetos' | 'jogos' | 'texto' | 'clock' | 'paint' | 'gallery'

@@ -55,6 +55,7 @@ export function MenuBar({ openApp, clockOpen, setClockOpen }: MenuBarProps) {
         {LINKS.map((l) => (
           <MenuItem key={l.id} onClick={go(l.id)}>{l.label}</MenuItem>
         ))}
+        <MenuItem onClick={go('texto')}>Texto</MenuItem>
         <MenuItem component="a" href={perfil.curriculo} download onClick={closeMenu}>Baixar currículo</MenuItem>
         <MenuItem
           onClick={() => {

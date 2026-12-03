@@ -6,6 +6,7 @@ import {PaintApp} from "../../components/PaintApp/PaintApp";
 import GalleryApp from "../../components/GalleryApp/GalleryApp";
 import { SobreApp } from "../../components/SobreApp/SobreApp";
 import { ProjetosApp } from "../../components/ProjetosApp/ProjetosApp";
+import { TextoApp } from "../../components/TextoApp/TextoApp";
 import { JogosApp } from "../../components/JogosApp/JogosApp";
 import { DesktopIcons } from "../../components/DesktopIcons/DesktopIcons";
 import { PostIt } from "../../components/PostIt/PostIt";
@@ -44,6 +45,7 @@ export default function Home() {
         <SobreApp isOpen={openApp === 'sobre'} onClose={() => setterFor('sobre')(false)} onVerProjetos={() => open('projetos')} />
         <ProjetosApp isOpen={openApp === 'projetos'} onClose={() => setterFor('projetos')(false)} />
         <JogosApp isOpen={openApp === 'jogos'} onClose={() => setterFor('jogos')(false)} />
+        <TextoApp isOpen={openApp === 'texto'} onClose={() => setterFor('texto')(false)} />
         <GalleryApp bgPreferencesOpen={openApp === 'gallery'} setBgPreferencesOpen={setterFor('gallery')} setBackground={setBackground}/>
         <ClockApp clockOpen={openApp === 'clock'} setClockOpen={setterFor('clock')}/>
         <PaintApp paintOpen={openApp === 'paint'} setPaintOpen={setterFor('paint')}/>

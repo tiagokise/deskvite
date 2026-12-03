@@ -96,6 +96,10 @@ export function DesktopIcons({ openApp }: { openApp: (id: AppId) => void }) {
         <Folder $color={colors.lilac} aria-hidden="true" />
         Pintura
       </Icon>
+      <Icon type="button" onClick={() => openApp('texto')}>
+        <Sheet aria-hidden="true" style={{ fontFamily: fonts.display, fontSize: 15 }}>Aa</Sheet>
+        Texto
+      </Icon>
     </Column>
   )
 }
