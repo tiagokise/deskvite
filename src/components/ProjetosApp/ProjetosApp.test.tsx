@@ -68,6 +68,15 @@ describe('ProjetosApp', () => {
     expect(el.querySelector('[href="undefined"]')).toBeNull()
   })
 
+  it('abrir um projeto começa do topo e foca o Voltar', () => {
+    mount()
+    const content = () => el.querySelector('[role="dialog"] > div:last-child') as HTMLElement
+    content().scrollTop = 500
+    openCard(1)
+    expect(content().scrollTop).toBe(0)
+    expect(document.activeElement?.textContent).toContain('Voltar')
+  })
+
   it('fechar e reabrir volta para a grade', () => {
     mount()
     openCard(0)

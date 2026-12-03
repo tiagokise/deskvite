@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Button, Chip } from '@mui/material'
 import ArrowBackIcon from '@mui/icons-material/ArrowBack'
 import OpenInNewIcon from '@mui/icons-material/OpenInNew'
@@ -27,12 +27,18 @@ export function ProjetosApp({ isOpen, onClose, projetos = todosProjetos }: Proje
 
   const aberto = projetos.find((p) => p.id === projetoAberto)
 
+  // Opening a project moves focus to "Voltar" so keyboard and screen-reader users land on the new view.
+  const voltarRef = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    if (projetoAberto) voltarRef.current?.focus()
+  }, [projetoAberto])
+
   return (
-    <AppWindow id="projetos" title={aberto ? aberto.titulo : 'Projetos'} isOpen={isOpen} onClose={onClose} width={960}>
+    <AppWindow id="projetos" title={aberto ? aberto.titulo : 'Projetos'} isOpen={isOpen} onClose={onClose} width={960} viewKey={aberto ? aberto.id : 'grade'}>
       {aberto ? (
         <S.Detail>
           <S.Row>
-            <Button startIcon={<ArrowBackIcon />} onClick={() => setProjetoAberto(null)}>
+            <Button ref={voltarRef} startIcon={<ArrowBackIcon />} onClick={() => setProjetoAberto(null)}>
               Voltar
             </Button>
           </S.Row>
@@ -52,12 +58,16 @@ export function ProjetosApp({ isOpen, onClose, projetos = todosProjetos }: Proje
               </ul>
             </>
           )}
-          <S.SectionTitle>Tecnologias</S.SectionTitle>
-          <S.Row>
-            {aberto.tecnologias.map((t) => (
-              <Chip key={t} label={t} size="small" />
-            ))}
-          </S.Row>
+          {aberto.tecnologias.length > 0 && (
+            <>
+              <S.SectionTitle>Tecnologias</S.SectionTitle>
+              <S.Row>
+                {aberto.tecnologias.map((t) => (
+                  <Chip key={t} label={t} size="small" />
+                ))}
+              </S.Row>
+            </>
+          )}
           {(aberto.links.online || aberto.links.codigo) && (
             <S.Row>
               {aberto.links.online && (

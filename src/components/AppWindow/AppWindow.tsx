@@ -9,11 +9,13 @@ type AppWindowProps = {
   onClose: () => void
   /** Desktop width in px (capped to the viewport). */
   width?: number
+  /** Change it when the window switches views: the content remounts, scrolled to the top. */
+  viewKey?: string
   children?: ReactNode
 }
 
 /** Accessible window frame: titled dialog, close button, focus on open, fullscreen on phones. */
-export function AppWindow({ id, title, isOpen, onClose, width = 720, children }: AppWindowProps) {
+export function AppWindow({ id, title, isOpen, onClose, width = 720, viewKey, children }: AppWindowProps) {
   const ref = useRef<HTMLElement>(null)
   useEffect(() => {
     if (isOpen) ref.current?.focus()
@@ -29,7 +31,7 @@ export function AppWindow({ id, title, isOpen, onClose, width = 720, children }:
           <HighlightOffTwoToneIcon />
         </S.CloseButton>
       </S.TitleBar>
-      <S.Content>{children}</S.Content>
+      <S.Content key={viewKey}>{children}</S.Content>
     </S.Window>
   )
 }
