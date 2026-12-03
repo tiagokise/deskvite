@@ -1,4 +1,5 @@
 import styled from 'styled-components'
+import { colors, fonts } from '../../styles/theme'
 
 export const Layout = styled.div`
   display: grid;
@@ -18,9 +19,8 @@ export const Photo = styled.img`
   height: 160px;
   border-radius: 50%;
   object-fit: cover;
-  border: 4px solid #fff;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  background: #999;
+  border: 2px solid ${colors.ink};
+  background: #e8e2d6;
 `
 
 export const Info = styled.div`
@@ -30,28 +30,30 @@ export const Info = styled.div`
   min-width: 0;
 `
 
-export const Name = styled.h1`
+export const Name = styled.p`
   margin: 0;
-  font-size: 1.75rem;
-  line-height: 1.2;
+  font-family: ${fonts.display};
+  font-weight: 500;
+  font-size: 2rem;
+  line-height: 1.1;
 `
 
 export const Role = styled.p`
   margin: 0;
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: rgb(25, 118, 210);
+  font-family: ${fonts.mono};
+  font-size: 0.9rem;
 `
 
 export const Meta = styled.p`
   margin: 0;
-  font-size: 0.9rem;
-  color: #444;
+  font-size: 0.85rem;
+  color: ${colors.text2};
 `
 
 export const Summary = styled.p`
   margin: 4px 0;
-  line-height: 1.5;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
 `
 
 export const Chips = styled.div`

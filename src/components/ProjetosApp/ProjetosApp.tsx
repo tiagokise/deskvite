@@ -34,7 +34,7 @@ export function ProjetosApp({ isOpen, onClose, projetos = todosProjetos }: Proje
   }, [projetoAberto])
 
   return (
-    <AppWindow id="projetos" title={aberto ? aberto.titulo : 'Projetos'} isOpen={isOpen} onClose={onClose} width={960} viewKey={aberto ? aberto.id : 'grade'}>
+    <AppWindow id="projetos" title={aberto ? aberto.titulo : 'Projetos'} filename={aberto ? `projetos/${aberto.id}` : 'projetos/'} isOpen={isOpen} onClose={onClose} width={960} viewKey={aberto ? aberto.id : 'grade'}>
       {aberto ? (
         <S.Detail>
           <S.Row>
@@ -51,7 +51,7 @@ export function ProjetosApp({ isOpen, onClose, projetos = todosProjetos }: Proje
           {aberto.destaques.length > 0 && (
             <>
               <S.SectionTitle>Destaques</S.SectionTitle>
-              <ul style={{ margin: 0, paddingLeft: 20 }}>
+              <ul style={{ margin: 0, paddingLeft: 20, overflowWrap: 'anywhere', lineHeight: 1.6 }}>
                 {aberto.destaques.map((d) => (
                   <li key={d}>{d}</li>
                 ))}

@@ -11,7 +11,7 @@ export const PaintApp = styled(Window)<any>`
     width: ${$maximized ? '100vw' : 'calc(100vw - 32px)'};
     height: ${$maximized ? '100vh' : `calc(100% - 16px - ${DOCK_HEIGHT}px)`};
     border-radius: ${$maximized ? '0' : '8px'};
-    z-index: ${$maximized ? 1200 : 'auto'};
+    z-index: ${$maximized ? 1200 : 50};
     overflow: hidden;
     display: ${isOpen ? 'grid' : 'none'};
     grid-template: 100% / 100%;

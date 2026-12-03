@@ -27,7 +27,7 @@ export const TOPBAR_HEIGHT = 44
 /** Space reserved at the bottom of the desktop for the floating dock (incl. margin). */
 export const DOCK_HEIGHT = 100
 /** On phones the dock is a flush strip at the bottom. */
-export const DOCK_HEIGHT_MOBILE = 80
+export const DOCK_HEIGHT_MOBILE = 82
 export const MOBILE = '@media (max-width: 767px)'
 
 export const paperBackground = `

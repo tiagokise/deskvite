@@ -20,7 +20,7 @@ export function SobreApp({ isOpen, onClose, onVerProjetos }: SobreAppProps) {
   const meta = [perfil.localizacao, perfil.disponibilidade].filter(Boolean).join(' · ')
 
   return (
-    <AppWindow id="sobre" title="Sobre mim" isOpen={isOpen} onClose={onClose} width={720}>
+    <AppWindow id="sobre" title="Sobre mim" filename="sobre-mim.txt" isOpen={isOpen} onClose={onClose} width={720}>
       <S.Layout>
         <S.Photo src={perfil.foto} alt={perfil.nome} />
         <S.Info>
@@ -38,10 +38,10 @@ export function SobreApp({ isOpen, onClose, onVerProjetos }: SobreAppProps) {
             <Button variant="contained" startIcon={<BusinessCenterTwoToneIcon />} onClick={onVerProjetos}>
               Ver projetos
             </Button>
-            <Button variant="outlined" startIcon={<DownloadIcon />} href={perfil.curriculo} download>
+            <Button variant="outlined" color="primary" startIcon={<DownloadIcon />} href={perfil.curriculo} download>
               Baixar currículo
             </Button>
-            <Button variant="outlined" startIcon={<ChatIcon />} onClick={(e) => setContactAnchor(e.currentTarget)}>
+            <Button variant="contained" color="secondary" startIcon={<ChatIcon />} onClick={(e) => setContactAnchor(e.currentTarget)}>
               Entrar em contato
             </Button>
           </S.Actions>

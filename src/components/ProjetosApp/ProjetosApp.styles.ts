@@ -1,4 +1,5 @@
 import styled from 'styled-components'
+import { colors, fonts, hardShadow } from '../../styles/theme'
 
 export const Grid = styled.div`
   display: grid;
@@ -11,20 +12,27 @@ export const Card = styled.button`
   flex-direction: column;
   text-align: left;
   padding: 0;
-  border: none;
-  border-radius: 10px;
+  border: 2px solid ${colors.ink};
+  border-radius: 8px;
   overflow: hidden;
-  background: #fff;
+  background: ${colors.white};
   cursor: pointer;
   font: inherit;
   color: inherit;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: ${hardShadow(4)};
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform 120ms ease-out, box-shadow 120ms ease-out;
+  }
 
   &:hover,
   &:focus-visible {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    transform: translate(-2px, -2px);
+    box-shadow: ${hardShadow(6)};
+  }
+  &:focus-visible {
+    outline: 2px solid ${colors.accent};
+    outline-offset: 3px;
   }
 `
 
@@ -34,7 +42,9 @@ export const Image = styled.img`
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
-  background: #999;
+  object-position: top;
+  background: #e8e2d6;
+  border-bottom: 2px solid ${colors.ink};
 `
 
 export const CardBody = styled.div`
@@ -46,11 +56,14 @@ export const CardBody = styled.div`
 
 export const CardTitle = styled.h3`
   margin: 0;
-  font-size: 1rem;
+  font-family: ${fonts.display};
+  font-weight: 500;
+  font-size: 1.15rem;
 `
 
 export const Text = styled.p`
   margin: 0;
+  overflow-wrap: anywhere;
   line-height: 1.5;
   font-size: 0.9rem;
 `
@@ -65,7 +78,9 @@ export const Detail = styled.article`
 
 export const DetailTitle = styled.h3`
   margin: 0;
-  font-size: 1.4rem;
+  font-family: ${fonts.display};
+  font-weight: 500;
+  font-size: 1.75rem;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -74,7 +89,10 @@ export const DetailTitle = styled.h3`
 
 export const SectionTitle = styled.h4`
   margin: 8px 0 0;
-  font-size: 0.95rem;
+  font-family: ${fonts.mono};
+  font-weight: 500;
+  font-size: 0.8rem;
+  text-transform: lowercase;
 `
 
 export const Row = styled.div`
@@ -86,5 +104,7 @@ export const Row = styled.div`
 
 export const DetailImage = styled(Image)`
   max-width: 560px;
+  border: 2px solid ${colors.ink};
   border-radius: 8px;
+  box-shadow: ${hardShadow(4)};
 `
