@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { describe, it, expect, afterEach, beforeAll } from 'vitest'
+import { describe, it, expect, afterEach, beforeAll, vi } from 'vitest'
 import { act } from 'react-dom/test-utils'
 import { createRoot, type Root } from 'react-dom/client'
 import Home from './Home'
@@ -113,5 +113,27 @@ describe('Home', () => {
     const ver = Array.from(el.querySelectorAll('button')).find((b) => b.textContent?.includes('Ver projetos')) as HTMLElement
     act(() => ver.click())
     expect(dialogTitle()).toBe('Projetos')
+  })
+
+  describe('Usar a mão', () => {
+    const setCamera = (value: unknown) =>
+      Object.defineProperty(navigator, 'mediaDevices', { value, configurable: true })
+    afterEach(() => { setCamera(undefined) })
+    const handButton = () => el.querySelector('[aria-label="Usar a mão"]') as HTMLElement | null
+
+    it('sem câmera no navegador não há botão', () => {
+      setCamera(undefined)
+      mount()
+      expect(handButton()).toBeNull()
+    })
+
+    it('com câmera, o botão abre a explicação sem pedir a câmera', () => {
+      const getUserMedia = vi.fn()
+      setCamera({ getUserMedia })
+      mount()
+      act(() => handButton()?.click())
+      expect(document.body.textContent).toContain('Ligar câmera')
+      expect(getUserMedia).not.toHaveBeenCalled()
+    })
   })
 })

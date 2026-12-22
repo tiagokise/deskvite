@@ -11,6 +11,7 @@ import { JogosApp } from "../../components/JogosApp/JogosApp";
 import { DesktopIcons } from "../../components/DesktopIcons/DesktopIcons";
 import { PostIt } from "../../components/PostIt/PostIt";
 import { ExemploBanner } from "../../components/ExemploBanner/ExemploBanner";
+import { HandControl, isHandControlSupported } from "../../components/HandControl/HandControl";
 import { perfil, projetos, site } from "../../data/perfil";
 import { listExemplos } from "../../data/exemplo";
 import * as S from '../../styles/Home.styles'
@@ -21,6 +22,7 @@ const showExemploBanner = import.meta.env.PROD && listExemplos(perfil, projetos,
 export default function Home() {
   // Only one app is open at a time; "Sobre mim" greets every visitor.
   const [openApp, setOpenApp] = useState<AppId | null>('sobre')
+  const [handHelpOpen, setHandHelpOpen] = useState(false)
   const [background, setBackground] = useState<string | null>(null)
 
   // Builds a boolean setter for one app, so components keep the `setXOpen(bool)` API.
@@ -34,11 +36,12 @@ export default function Home() {
     []
   )
   const open = useCallback((id: AppId) => setOpenApp(id), [])
+  const handSupported = isHandControlSupported()
 
   return (
     <S.Home>
       <ExemploBanner show={showExemploBanner} />
-      <MenuBar openApp={open} clockOpen={openApp === 'clock'} setClockOpen={setterFor('clock')}/>
+      <MenuBar openApp={open} clockOpen={openApp === 'clock'} setClockOpen={setterFor('clock')} onHandControl={handSupported ? () => setHandHelpOpen(true) : undefined}/>
       <S.Desktop $background={background}>
         <DesktopIcons openApp={open} />
         <PostIt texto={perfil.disponibilidade} />
@@ -51,6 +54,9 @@ export default function Home() {
         <PaintApp paintOpen={openApp === 'paint'} setPaintOpen={setterFor('paint')}/>
       </S.Desktop>
       <AppMenu openApp={openApp} toggle={toggle} />
+      {handSupported && (
+        <HandControl open={handHelpOpen} onOpenChange={setHandHelpOpen} onCloseApp={() => setOpenApp(null)} />
+      )}
     </S.Home>
   )
 }

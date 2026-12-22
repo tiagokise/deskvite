@@ -67,6 +67,22 @@ export const Clock = styled.button`
   &:hover { color: ${colors.paper}; }
 `
 
+export const HandButton = styled.button`
+  ${barButton}
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  font-size: 13px;
+  white-space: nowrap;
+  color: ${colors.muted};
+  &:hover { color: ${colors.paper}; }
+
+  ${MOBILE} {
+    display: none;
+  }
+`
+
 export const ContactButton = styled.button`
   ${barButton}
   display: inline-flex;

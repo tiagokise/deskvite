@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { IconButton } from '@mui/material'
 import MenuIcon from '@mui/icons-material/Menu'
 import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline'
+import PanToolOutlinedIcon from '@mui/icons-material/PanToolOutlined'
 import Menu from '@mui/material/Menu'
 import MenuItem from '@mui/material/MenuItem'
 import { perfil } from '../../data/perfil'
@@ -13,6 +14,8 @@ type MenuBarProps = {
   openApp: (id: AppId) => void
   clockOpen: boolean
   setClockOpen: (open: boolean) => void
+  /** Opens the hand control explanation; omit it when the browser has no camera support. */
+  onHandControl?: () => void
 }
 
 const LINKS: { id: AppId; label: string }[] = [
@@ -29,7 +32,7 @@ export function formatClock(d: Date): string {
   return `${weekday} ${d.getDate()} ${month} · ${time}`
 }
 
-export function MenuBar({ openApp, clockOpen, setClockOpen }: MenuBarProps) {
+export function MenuBar({ openApp, clockOpen, setClockOpen, onHandControl }: MenuBarProps) {
   const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null)
   const [contactAnchor, setContactAnchor] = useState<HTMLElement | null>(null)
   const contactButton = useRef<HTMLButtonElement>(null)
@@ -79,6 +82,12 @@ export function MenuBar({ openApp, clockOpen, setClockOpen }: MenuBarProps) {
       <S.Clock type="button" title="Abrir o relógio" onClick={() => setClockOpen(!clockOpen)}>
         {formatClock(now)}
       </S.Clock>
+      {onHandControl && (
+        <S.HandButton type="button" aria-label="Usar a mão" onClick={onHandControl}>
+          <PanToolOutlinedIcon sx={{ fontSize: 15 }} />
+          Usar a mão
+        </S.HandButton>
+      )}
       <S.ContactButton ref={contactButton} type="button" aria-label="Fale comigo" onClick={() => setContactAnchor(contactButton.current)}>
         <ChatBubbleOutlineIcon sx={{ fontSize: 16 }} />
         <span className="label">Fale comigo</span>
