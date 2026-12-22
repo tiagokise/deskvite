@@ -166,6 +166,22 @@ export const projetos: Projeto[] = [
     links: { online: 'https://beer-nextjs-ten.vercel.app' },
     exemplo: false,
   },
+  {
+    id: 'colheita',
+    titulo: 'Colheita',
+    resumo: 'Jogo de pegar frutas da árvore com a mão, pela câmera, e pôr no cesto.',
+    problema:
+      'Jogar com gestos costuma exigir um aparelho próprio. No Colheita basta a câmera: o navegador reconhece a mão e você colhe as frutas fechando os dedos. A imagem é lida no próprio aparelho e não é enviada.',
+    destaques: [
+      'Reconhecimento da mão no navegador com TensorFlow.js',
+      'Também dá para jogar com mouse ou toque',
+      'Partidas de 60 segundos, com frutas douradas que valem mais pontos',
+    ],
+    tecnologias: ['Next.js', 'React', 'TypeScript', 'TensorFlow.js'],
+    imagem: '/projetos/colheita.jpg',
+    links: { online: 'https://colheita-psi.vercel.app' },
+    exemplo: false,
+  },
 ]
 
 export const site: Site = {
