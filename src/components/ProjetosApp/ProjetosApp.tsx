@@ -71,7 +71,7 @@ export function ProjetosApp({ isOpen, onClose, projetos = todosProjetos }: Proje
           {(aberto.links.online || aberto.links.codigo) && (
             <S.Row>
               {aberto.links.online && (
-                <Button variant="contained" startIcon={<OpenInNewIcon />} href={aberto.links.online} {...external}>
+                <Button variant="contained" startIcon={<OpenInNewIcon />} href={aberto.links.online} {...external} data-hand-link>
                   Ver online
                 </Button>
               )}

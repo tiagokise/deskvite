@@ -14,7 +14,28 @@ const NEEDS_MOUSE = [
 ].join(', ')
 const CONTROL = 'button, a, input, [role="menuitem"], [role="button"]'
 
-export const needsMouse = (target: Element | null): boolean => !!target?.closest(NEEDS_MOUSE)
+/** New-tab links that a pinch may open too — see openLink. */
+const HAND_LINK = 'a[data-hand-link]'
+
+export const needsMouse = (target: Element | null): boolean =>
+  !!target?.closest(NEEDS_MOUSE) && !target.closest(HAND_LINK)
+
+/**
+ * Tries a new tab, like the mouse. Popup blockers usually refuse it without a real click; then
+ * the link opens in this tab, which they never block.
+ */
+function openLink(link: HTMLAnchorElement, click: () => void) {
+  // "noopener" would make window.open return null even on success, so cut the tie by hand.
+  const tab = window.open(link.href, '_blank')
+  if (tab) {
+    tab.opener = null
+    return
+  }
+  const { target } = link
+  link.target = '_self'
+  click()
+  link.target = target
+}
 
 /** Clicks whatever is at (x, y), in window pixels. */
 export function clickAt(x: number, y: number): 'clicked' | 'needs-mouse' | 'none' {
@@ -24,7 +45,10 @@ export function clickAt(x: number, y: number): 'clicked' | 'needs-mouse' | 'none
   // Outside a control the element itself gets the click, which is how MUI menus close.
   const target = element.closest(CONTROL) ?? element
   if (target.matches(':disabled, [aria-disabled="true"]')) return 'none'
-  target.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, clientX: x, clientY: y }))
+  const click = () =>
+    target.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, clientX: x, clientY: y }))
+  if (target instanceof HTMLAnchorElement && target.matches(HAND_LINK)) openLink(target, click)
+  else click()
   return 'clicked'
 }
 
