@@ -30,9 +30,9 @@ describe('JogosApp', () => {
     expect(el.querySelector('iframe')).toBeNull()
   })
 
-  it('aberto lista Colheita e Tiro ao alvo, sem carregar nenhum jogo', () => {
+  it('aberto lista os três jogos, sem carregar nenhum jogo', () => {
     mount()
-    expect(cards().map((c) => c.querySelector('h3')?.textContent)).toEqual(['Colheita', 'Tiro ao alvo'])
+    expect(cards().map((c) => c.querySelector('h3')?.textContent)).toEqual(['Colheita', 'Tiro ao alvo', 'Canhão'])
     expect(el.querySelector('iframe')).toBeNull()
     expect(el.querySelector('a[aria-label="Abrir em nova aba"]')).toBeNull()
   })
@@ -40,6 +40,7 @@ describe('JogosApp', () => {
   it.each([
     [0, 'Colheita', 'https://colheita-psi.vercel.app'],
     [1, 'Tiro ao alvo', 'https://barraca-de-tiro.vercel.app'],
+    [2, 'Canhão', 'https://canhao-ten.vercel.app'],
   ])('clicar no cartão %i abre %s na janela, com câmera liberada', (i, titulo, url) => {
     mount()
     act(() => cards()[i].click())
@@ -59,7 +60,7 @@ describe('JogosApp', () => {
     expect(document.activeElement).toBe(voltar())
     act(() => voltar().click())
     expect(el.querySelector('iframe')).toBeNull()
-    expect(cards()).toHaveLength(2)
+    expect(cards()).toHaveLength(3)
   })
 
   it('fechar e reabrir volta para a lista', () => {
@@ -68,7 +69,7 @@ describe('JogosApp', () => {
     render(false)
     render(true)
     expect(el.querySelector('iframe')).toBeNull()
-    expect(cards()).toHaveLength(2)
+    expect(cards()).toHaveLength(3)
   })
 
   it('fechar sai da tela cheia', () => {

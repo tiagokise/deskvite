@@ -83,7 +83,7 @@ export function JogosApp({ isOpen, onClose }: JogosAppProps) {
       filename={jogo ? `jogos/${jogo.id}` : 'jogos/'}
       isOpen={isOpen}
       onClose={onClose}
-      width={jogo ? 1100 : 720}
+      width={jogo ? 1100 : 960}
       fill={jogando}
       maximized={jogando && fullscreen.isFullscreen}
       actions={actions}

@@ -199,6 +199,23 @@ export const projetos: Projeto[] = [
     links: { online: 'https://barraca-de-tiro.vercel.app' },
     exemplo: false,
   },
+  {
+    id: 'canhao',
+    titulo: 'Canhão',
+    resumo: 'Jogo de física: puxe com a mão, mire e derrube os monstrinhos do castelo.',
+    problema:
+      'Trazer para a câmera o gesto de puxar e soltar dos jogos de lançamento. Você fecha a mão, puxa para trás e abre para atirar, e o castelo desmonta conforme a física. A imagem é lida no próprio aparelho e não é enviada.',
+    destaques: [
+      'Tiro por gestos, com TensorFlow.js no navegador',
+      'Física com Matter.js: vidro, madeira e pedra têm resistências diferentes',
+      '6 fases, com até 3 estrelas em cada uma',
+      'Também dá para jogar com mouse ou toque',
+    ],
+    tecnologias: ['Next.js', 'React', 'TypeScript', 'Matter.js', 'TensorFlow.js'],
+    imagem: '/projetos/canhao.jpg',
+    links: { online: 'https://canhao-ten.vercel.app' },
+    exemplo: false,
+  },
 ]
 
 export const site: Site = {
@@ -209,5 +226,5 @@ export const site: Site = {
 }
 
 /** Projetos que aparecem na janela Jogos (ids de `projetos`) e abrem para jogar ali mesmo. */
-const JOGOS_IDS = ['colheita', 'tiro-ao-alvo']
+const JOGOS_IDS = ['colheita', 'tiro-ao-alvo', 'canhao']
 export const jogos: Projeto[] = projetos.filter((p) => JOGOS_IDS.includes(p.id))
