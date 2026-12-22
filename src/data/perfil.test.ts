@@ -17,12 +17,16 @@ describe('dados do perfil', () => {
     expect(perfil.contatos.email).toMatch(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)
   })
 
+  it('a janela Jogos tem 2 jogos, todos com link para jogar', () => {
+    expect(jogos.map((j) => j.id)).toEqual(['colheita', 'tiro-ao-alvo'])
+    for (const j of jogos) expect(j.links.online, j.id).toBeTruthy()
+  })
+
   it('links são https', () => {
     const links = [
       perfil.contatos.linkedin,
       perfil.contatos.github,
       site.url,
-      jogos.url,
       ...projetos.flatMap((p) => [p.links.online, p.links.codigo]).filter((l): l is string => !!l),
     ]
     for (const l of links) expect(l).toMatch(/^https:\/\//)

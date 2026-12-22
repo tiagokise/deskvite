@@ -208,5 +208,6 @@ export const site: Site = {
   exemplo: false,
 }
 
-/** Jogos app: the ArcadeMania site, opened inside a window. */
-export const jogos = { titulo: 'ArcadeMania', url: 'https://games-psi-fawn.vercel.app' }
+/** Projetos que aparecem na janela Jogos (ids de `projetos`) e abrem para jogar ali mesmo. */
+const JOGOS_IDS = ['colheita', 'tiro-ao-alvo']
+export const jogos: Projeto[] = projetos.filter((p) => JOGOS_IDS.includes(p.id))
