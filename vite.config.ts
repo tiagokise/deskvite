@@ -1,3 +1,4 @@
+import { fileURLToPath, URL } from 'node:url'
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import { perfil, projetos, site } from './src/data/perfil'
@@ -32,4 +33,10 @@ function perfilMeta(): Plugin {
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [react(), perfilMeta()],
+  resolve: {
+    alias: {
+      // Unused by the tfjs runtime and not importable as ESM — see the stub.
+      '@mediapipe/hands': fileURLToPath(new URL('./src/components/HandControl/mediapipeHandsStub.ts', import.meta.url)),
+    },
+  },
 })
