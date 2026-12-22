@@ -150,6 +150,22 @@ export const projetos: Projeto[] = [
     links: { online: 'https://diary-gamma-three.vercel.app' },
     exemplo: false,
   },
+  {
+    id: 'bawer',
+    titulo: 'Bawer',
+    resumo: 'Catálogo de cervejas numa prateleira, da mais clara à mais escura.',
+    problema:
+      'Uma lista de cervejas costuma ser só uma tabela de números. Neste projeto de estudo, a cor organiza o catálogo: as garrafas ficam numa prateleira em ordem de cor, e cada uma abre uma ficha completa.',
+    destaques: [
+      '18 cervejas ordenadas pela cor (EBC)',
+      'Ficha com teor alcoólico, amargor, primeira brassagem e harmonização',
+      'Páginas geradas estaticamente com Next.js',
+    ],
+    tecnologias: ['Next.js', 'React', 'styled-components'],
+    imagem: '/projetos/bawer.jpg',
+    links: { online: 'https://beer-nextjs-ten.vercel.app' },
+    exemplo: false,
+  },
 ]
 
 export const site: Site = {
