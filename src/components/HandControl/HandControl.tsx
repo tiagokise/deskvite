@@ -148,7 +148,7 @@ export function HandControl({
 
       {on && cursor && (
         <S.Cursor data-hand-cursor aria-hidden="true" style={{ transform: `translate(${cursor.x}px, ${cursor.y}px)` }}>
-          <S.Ring style={{ background: `conic-gradient(${colors.ink} ${cursor.fistProgress * 360}deg, transparent 0)` }} />
+          <S.Ring style={{ background: `conic-gradient(${colors.accent} ${cursor.fistProgress * 360}deg, transparent 0)` }} />
           <S.Dot style={{ transform: `scale(${cursor.pinching ? 0.6 : 1})` }} />
           {cursor.hint && (
             <S.Hint $left={cursor.x > window.innerWidth / 2} $above={cursor.y > window.innerHeight / 2}>

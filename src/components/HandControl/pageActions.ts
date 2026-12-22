@@ -1,8 +1,17 @@
 /**
- * Browsers ignore or block simulated clicks on these: new tabs, fullscreen, clipboard,
- * file pickers, and anything inside another site's iframe.
+ * Browsers ignore or block simulated clicks on these: new tabs, other programs (mail, phone),
+ * file and color pickers, and anything inside another site's iframe. `data-needs-mouse` marks
+ * the rest (fullscreen, clipboard, native prompts, sliders).
  */
-const NEEDS_MOUSE = '[target="_blank"], [data-needs-mouse], iframe, input[type="file"]'
+const NEEDS_MOUSE = [
+  '[data-needs-mouse]',
+  '[target="_blank"]',
+  'a[href^="mailto:"]',
+  'a[href^="tel:"]',
+  'iframe',
+  'input[type="file"]',
+  'input[type="color"]',
+].join(', ')
 const CONTROL = 'button, a, input, [role="menuitem"], [role="button"]'
 
 export const needsMouse = (target: Element | null): boolean => !!target?.closest(NEEDS_MOUSE)

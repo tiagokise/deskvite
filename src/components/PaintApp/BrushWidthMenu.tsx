@@ -37,6 +37,7 @@ export function BrushWidthMenu({ api }: { api: PaintApi }) {
       >
         <S.PopoverLabel>Espessura: {api.brushWidth}px</S.PopoverLabel>
         <Slider
+          data-needs-mouse
           min={1}
           max={40}
           value={api.brushWidth}

@@ -85,7 +85,7 @@ export function MenuBar({ openApp, clockOpen, setClockOpen, onHandControl }: Men
       {onHandControl && (
         <S.HandButton type="button" aria-label="Usar a mão" onClick={onHandControl}>
           <PanToolOutlinedIcon sx={{ fontSize: 15 }} />
-          Usar a mão
+          <span className="label">Usar a mão</span>
         </S.HandButton>
       )}
       <S.ContactButton ref={contactButton} type="button" aria-label="Fale comigo" onClick={() => setContactAnchor(contactButton.current)}>

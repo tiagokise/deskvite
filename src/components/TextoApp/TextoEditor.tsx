@@ -88,7 +88,7 @@ export default function TextoEditor() {
         <Tool label="Lista" active={editor.isActive('bulletList')} onClick={() => chain().toggleBulletList().run()}><FormatListBulletedIcon fontSize="small" /></Tool>
         <Tool label="Lista numerada" active={editor.isActive('orderedList')} onClick={() => chain().toggleOrderedList().run()}><FormatListNumberedIcon fontSize="small" /></Tool>
         <Tool label="Citação" active={editor.isActive('blockquote')} onClick={() => chain().toggleBlockquote().run()}><FormatQuoteIcon fontSize="small" /></Tool>
-        <Tool label="Link" active={editor.isActive('link')} onClick={() => setLink(editor)}><LinkIcon fontSize="small" /></Tool>
+        <Tool label="Link" needsMouse active={editor.isActive('link')} onClick={() => setLink(editor)}><LinkIcon fontSize="small" /></Tool>
         <ToolDivider />
         <Tool label="Desfazer" disabled={!editor.can().undo()} onClick={() => chain().undo().run()}><UndoIcon fontSize="small" /></Tool>
         <Tool label="Refazer" disabled={!editor.can().redo()} onClick={() => chain().redo().run()}><RedoIcon fontSize="small" /></Tool>

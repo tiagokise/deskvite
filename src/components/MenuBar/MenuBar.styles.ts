@@ -78,6 +78,10 @@ export const HandButton = styled.button`
   color: ${colors.muted};
   &:hover { color: ${colors.paper}; }
 
+  /* Not enough room for every label: keep the icon (the button has an aria-label). */
+  @media (max-width: 960px) {
+    .label { display: none; }
+  }
   ${MOBILE} {
     display: none;
   }

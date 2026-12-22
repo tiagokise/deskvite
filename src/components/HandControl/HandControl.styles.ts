@@ -76,6 +76,8 @@ export const Dot = styled.div`
   border-radius: 50%;
   background: ${colors.accent};
   border: 2px solid ${colors.ink};
+  /* Keeps the cursor visible over the dark top bar and games. */
+  box-shadow: 0 0 0 2px ${colors.paper};
 `
 
 export const Hint = styled.span<{ $left: boolean; $above: boolean }>`
