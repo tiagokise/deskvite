@@ -67,6 +67,8 @@ describe('ContactMenu', () => {
     expect(hrefs).toContain('mailto:a@b.co')
     expect(hrefs.some((h) => h?.includes('wa.me'))).toBe(false)
     expect(document.body.textContent).toContain('Copiar e-mail')
+    // Browsers may refuse the clipboard on simulated clicks (hand control).
+    expect(document.body.querySelector('[data-needs-mouse]')?.textContent).toContain('Copiar e-mail')
     act(() => root.unmount())
     el.remove()
   })

@@ -18,6 +18,7 @@ export function ContactMenu({ contatos, anchorEl, onClose }: ContactMenuProps) {
     <>
       <Menu anchorEl={anchorEl} open={!!anchorEl} onClose={onClose}>
         <MenuItem
+          data-needs-mouse
           onClick={() => {
             onClose()
             void copy()

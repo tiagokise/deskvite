@@ -33,7 +33,7 @@ export function JogosApp({ isOpen, onClose }: JogosAppProps) {
     <>
       {fullscreen.supported && (
         <Tooltip title={label}>
-          <IconButton size="small" aria-label={label} onClick={fullscreen.toggle} sx={{ color: colors.ink }}>
+          <IconButton size="small" aria-label={label} onClick={fullscreen.toggle} data-needs-mouse sx={{ color: colors.ink }}>
             {fullscreen.isFullscreen ? <FullscreenExitIcon fontSize="small" /> : <FullscreenIcon fontSize="small" />}
           </IconButton>
         </Tooltip>

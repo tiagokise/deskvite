@@ -10,7 +10,7 @@ export function ContactLinks({ contatos }: { contatos: Contatos }) {
   const { copy, snackbar } = useCopyEmail(contatos.email)
   return (
     <Stack direction="row" flexWrap="wrap" gap={1}>
-      <Button variant="contained" size="small" startIcon={<ContentCopyIcon />} onClick={() => void copy()}>
+      <Button variant="contained" size="small" startIcon={<ContentCopyIcon />} onClick={() => void copy()} data-needs-mouse>
         Copiar e-mail
       </Button>
       {contactLinks(contatos).map((l) => (

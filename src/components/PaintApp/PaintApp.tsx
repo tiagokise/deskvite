@@ -44,7 +44,7 @@ export function PaintApp({ paintOpen, setPaintOpen }: PaintAppProps) {
       actions={
         fullscreen.supported && (
           <Tooltip title={fsLabel}>
-            <IconButton size="small" aria-label={fsLabel} onClick={fullscreen.toggle} sx={{ color: colors.ink }}>
+            <IconButton size="small" aria-label={fsLabel} onClick={fullscreen.toggle} data-needs-mouse sx={{ color: colors.ink }}>
               {fullscreen.isFullscreen ? <FullscreenExitIcon fontSize="small" /> : <FullscreenIcon fontSize="small" />}
             </IconButton>
           </Tooltip>

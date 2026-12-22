@@ -8,12 +8,14 @@ type ToolButtonProps = {
   /** Toggle state; omit for plain actions (no aria-pressed). */
   active?: boolean
   disabled?: boolean
+  /** The browser requires a real click (e.g. file picker); hand control tells the visitor. */
+  needsMouse?: boolean
   onClick: (e: MouseEvent<HTMLButtonElement>) => void
   children: ReactNode
 }
 
 /** Square icon button used in app toolbars (Texto, Pintura): tooltip, aria-label, yellow when active. */
-export function ToolButton({ label, active, disabled, onClick, children }: ToolButtonProps) {
+export function ToolButton({ label, active, disabled, needsMouse, onClick, children }: ToolButtonProps) {
   return (
     <Tooltip title={label}>
       <span>
@@ -22,6 +24,7 @@ export function ToolButton({ label, active, disabled, onClick, children }: ToolB
           aria-label={label}
           aria-pressed={active === undefined ? undefined : active}
           disabled={disabled}
+          data-needs-mouse={needsMouse || undefined}
           onClick={onClick}
           sx={{
             color: colors.ink,

@@ -49,7 +49,7 @@ export function InsertTools({ api }: { api: PaintApi }) {
       <ToolButton label="Texto" onClick={() => withCanvas((c) => addText(c, api.color))}>
         <TextFieldsIcon fontSize="small" />
       </ToolButton>
-      <ToolButton label="Inserir imagem" onClick={() => fileRef.current?.click()}>
+      <ToolButton label="Inserir imagem" needsMouse onClick={() => fileRef.current?.click()}>
         <AddPhotoAlternateOutlinedIcon fontSize="small" />
       </ToolButton>
       <input ref={fileRef} type="file" accept="image/*" hidden onChange={onPickImage} />
