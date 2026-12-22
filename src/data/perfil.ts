@@ -182,6 +182,23 @@ export const projetos: Projeto[] = [
     links: { online: 'https://colheita-psi.vercel.app' },
     exemplo: false,
   },
+  {
+    id: 'tiro-ao-alvo',
+    titulo: 'Tiro ao alvo',
+    resumo: 'Barraca de tiro no navegador: a mão vira a arma e o dedão é o gatilho.',
+    problema:
+      'Levar a brincadeira da barraca de parque para a tela sem nenhum controle na mão. A câmera reconhece o gesto: você mira apontando e dispara baixando o dedão. A imagem é lida no próprio aparelho e não é enviada.',
+    destaques: [
+      'Mira e gatilho por gestos, com TensorFlow.js no navegador',
+      'Patos, alvos e latas valendo de 1 a 3 pontos, em partidas de 60 segundos',
+      'Ritmo que acelera até o fim e recarga a cada 6 tiros',
+      'Também dá para jogar com mouse ou toque',
+    ],
+    tecnologias: ['Next.js', 'React', 'TypeScript', 'TensorFlow.js'],
+    imagem: '/projetos/tiro-ao-alvo.jpg',
+    links: { online: 'https://barraca-de-tiro.vercel.app' },
+    exemplo: false,
+  },
 ]
 
 export const site: Site = {
