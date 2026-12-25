@@ -216,6 +216,23 @@ export const projetos: Projeto[] = [
     links: { online: 'https://canhao-ten.vercel.app' },
     exemplo: false,
   },
+  {
+    id: 'goleiro',
+    titulo: 'Goleiro',
+    resumo: 'Jogo de pênaltis com o corpo todo: você se mexe e o goleiro defende igual.',
+    problema:
+      'Levar os jogos por gestos além da mão. A câmera acompanha braços, tronco e cabeça, e o goleiro na tela repete cada movimento. O gol se adapta ao alcance de quem joga, em pé ou sentado. A imagem é lida no próprio aparelho e não é enviada.',
+    destaques: [
+      'Leitura do corpo no navegador com TensorFlow.js (MoveNet)',
+      'Mede o alcance dos braços e ajusta o gol a cada pessoa',
+      '6 times de bichos, cada um com seu jeito de chutar',
+      'Também dá para jogar com mouse ou toque',
+    ],
+    tecnologias: ['Next.js', 'React', 'TypeScript', 'TensorFlow.js'],
+    imagem: '/projetos/goleiro.jpg',
+    links: { online: 'https://goleiro-two.vercel.app' },
+    exemplo: false,
+  },
 ]
 
 export const site: Site = {
@@ -226,5 +243,5 @@ export const site: Site = {
 }
 
 /** Projetos que aparecem na janela Jogos (ids de `projetos`) e abrem para jogar ali mesmo. */
-const JOGOS_IDS = ['colheita', 'tiro-ao-alvo', 'canhao']
+const JOGOS_IDS = ['colheita', 'tiro-ao-alvo', 'canhao', 'goleiro']
 export const jogos: Projeto[] = projetos.filter((p) => JOGOS_IDS.includes(p.id))

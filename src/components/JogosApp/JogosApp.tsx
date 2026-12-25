@@ -90,7 +90,7 @@ export function JogosApp({ isOpen, onClose }: JogosAppProps) {
       viewKey={jogo ? jogo.id : 'lista'}
     >
       {jogo ? (
-        // Both games can be played with the hand, so the camera is delegated to them.
+        // Every game can be played through the camera, so it is delegated to them.
         <Frame title={jogo.titulo} src={jogo.links.online} allow="camera; fullscreen; gamepad; autoplay" />
       ) : (
         <Grid>
