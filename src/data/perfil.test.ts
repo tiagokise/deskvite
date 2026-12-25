@@ -17,8 +17,8 @@ describe('dados do perfil', () => {
     expect(perfil.contatos.email).toMatch(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)
   })
 
-  it('a janela Jogos tem 5 jogos, todos com link para jogar', () => {
-    expect(jogos.map((j) => j.id)).toEqual(['colheita', 'tiro-ao-alvo', 'canhao', 'goleiro', 'robo-laser'])
+  it('a janela Jogos tem 6 jogos, todos com link para jogar', () => {
+    expect(jogos.map((j) => j.id)).toEqual(['colheita', 'tiro-ao-alvo', 'canhao', 'goleiro', 'robo-laser', 'rebatedor'])
     for (const j of jogos) expect(j.links.online, j.id).toBeTruthy()
   })
 
