@@ -233,6 +233,24 @@ export const projetos: Projeto[] = [
     links: { online: 'https://goleiro-two.vercel.app' },
     exemplo: false,
   },
+  {
+    id: 'robo-laser',
+    titulo: 'Robô Laser',
+    resumo: 'Jogo de tiro com o rosto: o robô mira para onde você olha e solta laser quando você abre a boca.',
+    problema:
+      'Jogar sem usar as mãos. A câmera acompanha o rosto e os olhos, e uma medição rápida no começo ajusta a mira a cada pessoa, mesmo de óculos. Onde a leitura é menos precisa, o jogo ajuda. A imagem é lida no próprio aparelho e não é enviada.',
+    destaques: [
+      'Leitura do rosto e dos olhos no navegador com TensorFlow.js',
+      'Mira ajustada a cada pessoa, com ou sem óculos',
+      '6 fases, da visita dos discos lentos até a nave-mãe',
+      'Discos dourados deixam o laser mais forte ou mais longo por alguns segundos',
+      'Também dá para jogar com mouse ou toque',
+    ],
+    tecnologias: ['Next.js', 'React', 'TypeScript', 'TensorFlow.js'],
+    imagem: '/projetos/robo-laser.jpg',
+    links: { online: 'https://robo-laser.vercel.app' },
+    exemplo: false,
+  },
 ]
 
 export const site: Site = {
@@ -243,5 +261,5 @@ export const site: Site = {
 }
 
 /** Projetos que aparecem na janela Jogos (ids de `projetos`) e abrem para jogar ali mesmo. */
-const JOGOS_IDS = ['colheita', 'tiro-ao-alvo', 'canhao', 'goleiro']
+const JOGOS_IDS = ['colheita', 'tiro-ao-alvo', 'canhao', 'goleiro', 'robo-laser']
 export const jogos: Projeto[] = projetos.filter((p) => JOGOS_IDS.includes(p.id))

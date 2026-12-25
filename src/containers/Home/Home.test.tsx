@@ -54,7 +54,7 @@ describe('Home', () => {
     const jogos = Array.from(dock.querySelectorAll('button')).find((b) => b.textContent?.includes('Jogos')) as HTMLElement
     act(() => jogos.click())
     expect(dialogTitle()).toBe('Jogos')
-    expect(el.querySelectorAll('[data-testid="jogo-card"]')).toHaveLength(4)
+    expect(el.querySelectorAll('[data-testid="jogo-card"]')).toHaveLength(5)
   })
 
   it('dock Texto abre a janela Texto', () => {
