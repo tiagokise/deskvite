@@ -269,6 +269,24 @@ export const projetos: Projeto[] = [
     links: { online: 'https://rebatedor.vercel.app' },
     exemplo: false,
   },
+  {
+    id: 'joquempo',
+    titulo: 'Joquempô',
+    resumo: 'Pedra, papel e tesoura contra uma máquina de fliperama: mostre a sua jogada para a câmera no "pô".',
+    problema:
+      'Ler a jogada no instante certo, porque cada pessoa abre a mão um pouco depois do "pô" e passa por outras formas no caminho. O jogo espera a mão firmar e repete a rodada quando fica em dúvida. A imagem é lida no próprio aparelho e não é enviada.',
+    destaques: [
+      'Leitura dos dedos em 3D no navegador com TensorFlow.js',
+      'A máquina escolhe antes de ver a sua mão',
+      '6 adversários, cada um com uma mania para descobrir',
+      'Menus escolhidos com a mão',
+      'Também dá para jogar com mouse, toque ou teclado',
+    ],
+    tecnologias: ['Next.js', 'React', 'TypeScript', 'TensorFlow.js'],
+    imagem: '/projetos/joquempo.jpg',
+    links: { online: 'https://joquempo.vercel.app' },
+    exemplo: false,
+  },
 ]
 
 export const site: Site = {
@@ -279,5 +297,5 @@ export const site: Site = {
 }
 
 /** Projetos que aparecem na janela Jogos (ids de `projetos`) e abrem para jogar ali mesmo. */
-const JOGOS_IDS = ['colheita', 'tiro-ao-alvo', 'canhao', 'goleiro', 'robo-laser', 'rebatedor']
+const JOGOS_IDS = ['colheita', 'tiro-ao-alvo', 'canhao', 'goleiro', 'robo-laser', 'rebatedor', 'joquempo']
 export const jogos: Projeto[] = projetos.filter((p) => JOGOS_IDS.includes(p.id))
